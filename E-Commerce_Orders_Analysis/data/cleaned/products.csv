@@ -1,0 +1,601 @@
+product_id,product_name,category,brand,unit_price,unit_cost,avg_rating,active,product_key
+1,Kensho Bluetooth Speaker,electronics,Kensho,22.93,10.66,4.4,True,PROD10001
+2,Trueform Power Bank,electronics,Trueform,32.71,17.0,3.2,True,PROD10002
+3,Nimbus Router,electronics,Nimbus,39.71,22.08,4.9,True,PROD10003
+4,Bluepeak Noise-Cancelling Headphones,electronics,Bluepeak,44.28,30.04,4.2,True,PROD10004
+5,Northline Mechanical Keyboard,electronics,Northline,38.41,20.76,4.3,True,PROD10005
+6,Trueform Noise-Cancelling Headphones,electronics,Trueform,57.98,33.59,4.3,True,PROD10006
+7,Bluepeak Bluetooth Speaker,electronics,Bluepeak,38.56,23.44,3.3,True,PROD10007
+8,Northline Noise-Cancelling Headphones,electronics,Northline,16.67,11.03,4.5,True,PROD10008
+9,Trueform Smart Watch,electronics,Trueform,26.67,17.89,4.1,True,PROD10009
+10,Cedar Grove Router,electronics,Cedar Grove,17.96,9.44,3.4,True,PROD10010
+11,Nimbus Mechanical Keyboard,electronics,Nimbus,46.54,21.43,4.2,False,PROD10011
+12,Halcyon 4K Monitor,electronics,Halcyon,27.73,15.75,4.2,True,PROD10012
+13,Halcyon Router,electronics,Halcyon,44.58,26.73,4.4,True,PROD10013
+14,Bluepeak Wireless Earbuds,electronics,Bluepeak,38.79,25.93,3.4,True,PROD10014
+15,Cedar Grove Bluetooth Speaker,electronics,Cedar Grove,37.52,20.87,4.4,True,PROD10015
+16,Northline Smart Watch,electronics,Northline,23.15,13.63,4.8,True,PROD10016
+17,Halcyon Router,electronics,Halcyon,17.24,7.92,4.0,True,PROD10017
+18,Halcyon Noise-Cancelling Headphones,electronics,Halcyon,15.0,9.46,3.6,False,PROD10018
+19,Cedar Grove Power Bank,electronics,Cedar Grove,32.53,15.52,4.2,True,PROD10019
+20,Aurex 4K Monitor,electronics,Aurex,30.94,15.68,4.4,True,PROD10020
+21,Nimbus Bluetooth Speaker,electronics,Nimbus,19.98,12.95,4.2,True,PROD10021
+22,Cedar Grove Bluetooth Speaker,electronics,Cedar Grove,44.23,25.3,4.1,True,PROD10022
+23,Verdant Bluetooth Speaker,electronics,Verdant,15.0,7.27,4.2,False,PROD10023
+24,Aurex Mechanical Keyboard,electronics,Aurex,28.11,13.43,4.2,True,PROD10024
+25,Bluepeak Bluetooth Speaker,electronics,Bluepeak,37.52,21.81,3.7,False,PROD10025
+26,Northline Bluetooth Speaker,electronics,Northline,29.48,18.16,3.7,True,PROD10026
+27,Marlow & Co Router,electronics,Marlow & Co,53.54,35.7,3.3,True,PROD10027
+28,Bluepeak Mechanical Keyboard,electronics,Bluepeak,19.39,10.19,4.0,True,PROD10028
+29,Halcyon Power Bank,electronics,Halcyon,45.53,24.96,3.8,True,PROD10029
+30,Bluepeak Usb-C Hub,electronics,Bluepeak,24.72,11.27,3.6,True,PROD10030
+31,Northline Usb-C Hub,electronics,Northline,16.55,11.14,4.3,True,PROD10031
+32,Trueform Router,electronics,Trueform,25.19,16.96,4.7,True,PROD10032
+33,Kensho Usb-C Hub,electronics,Kensho,15.28,9.46,4.4,True,PROD10033
+34,Verdant Webcam,electronics,Verdant,42.97,28.09,4.0,True,PROD10034
+35,Northline Usb-C Hub,electronics,Northline,17.41,10.22,3.7,True,PROD10035
+36,Cedar Grove Wireless Earbuds,electronics,Cedar Grove,26.13,12.84,3.6,True,PROD10036
+37,Trueform Wireless Earbuds,electronics,Trueform,15.0,9.12,4.5,True,PROD10037
+38,Aurex Webcam,electronics,Aurex,18.49,10.75,4.6,True,PROD10038
+39,Northline Noise-Cancelling Headphones,electronics,Northline,34.95,23.57,4.4,True,PROD10039
+40,Trueform Bluetooth Speaker,electronics,Trueform,32.8,18.05,4.2,True,PROD10040
+41,Verdant Noise-Cancelling Headphones,electronics,Verdant,39.86,19.5,4.2,True,PROD10041
+42,Halcyon Usb-C Hub,electronics,Halcyon,36.58,19.87,3.8,True,PROD10042
+43,Bluepeak Usb-C Hub,electronics,Bluepeak,15.08,6.8,5.0,True,PROD10043
+44,Kensho 4K Monitor,electronics,Kensho,27.82,15.11,4.4,False,PROD10044
+45,Cedar Grove 4K Monitor,electronics,Cedar Grove,26.53,14.5,4.222222222222222,False,PROD10045
+46,Northline Wireless Earbuds,electronics,Northline,39.0,19.47,3.9,True,PROD10046
+47,Bluepeak Power Bank,electronics,Bluepeak,19.82,9.41,4.1,True,PROD10047
+48,Kensho Usb-C Hub,electronics,Kensho,29.99,15.75,3.9,True,PROD10048
+49,Bluepeak Power Bank,electronics,Bluepeak,15.0,7.34,3.8,True,PROD10049
+50,Bluepeak Webcam,electronics,Bluepeak,15.0,6.95,4.5,False,PROD10050
+51,Verdant Smart Watch,electronics,Verdant,26.06,15.84,4.4,False,PROD10051
+52,Cedar Grove Smart Watch,electronics,Cedar Grove,15.76,8.59,4.1,True,PROD10052
+53,Cedar Grove Bluetooth Speaker,electronics,Cedar Grove,15.0,8.6,5.0,True,PROD10053
+54,Trueform Router,electronics,Trueform,25.9,12.79,3.9,True,PROD10054
+55,Cedar Grove Noise-Cancelling Headphones,electronics,Cedar Grove,26.32,17.82,4.9,True,PROD10055
+56,Nimbus Power Bank,electronics,Nimbus,23.01,13.92,4.1,False,PROD10056
+57,Trueform Smart Watch,electronics,Trueform,25.7,15.84,4.4,True,PROD10057
+58,Nimbus Noise-Cancelling Headphones,electronics,Nimbus,30.85,15.71,4.4,False,PROD10058
+59,Cedar Grove Bluetooth Speaker,electronics,Cedar Grove,19.99,13.07,4.3,True,PROD10059
+60,Northline 4K Monitor,electronics,Northline,147.37,88.33497250585317,4.0,False,PROD10060
+61,Verdant Noise-Cancelling Headphones,electronics,Verdant,43.72,22.93,4.4,True,PROD10061
+62,Kensho Noise-Cancelling Headphones,electronics,Kensho,15.02,9.93,4.3,False,PROD10062
+63,Trueform Power Bank,electronics,Trueform,18.28,12.16,4.0,False,PROD10063
+64,Kensho Mechanical Keyboard,electronics,Kensho,28.17,13.09,4.8,True,PROD10064
+65,Halcyon Webcam,electronics,Halcyon,21.07,13.92,4.3,True,PROD10065
+66,Kensho Webcam,electronics,Kensho,33.79,16.56,4.2,True,PROD10066
+67,Halcyon Mechanical Keyboard,electronics,Halcyon,41.89,20.0,3.6,True,PROD10067
+68,Kensho Wireless Earbuds,electronics,Kensho,18.61,10.52,4.2,False,PROD10068
+69,Verdant Smart Watch,electronics,Verdant,23.71,11.48,3.9,True,PROD10069
+70,Halcyon Mechanical Keyboard,electronics,Halcyon,29.9,15.38,3.5,True,PROD10070
+71,Northline Wireless Earbuds,electronics,Northline,15.0,8.31,4.2,True,PROD10071
+72,Aurex Bluetooth Speaker,electronics,Aurex,19.85,10.06,3.9,True,PROD10072
+73,Halcyon Bluetooth Speaker,electronics,Halcyon,20.95,13.52,4.1,True,PROD10073
+74,Trueform Noise-Cancelling Headphones,electronics,Trueform,60.65,35.08,3.4,True,PROD10074
+75,Halcyon Power Bank,electronics,Halcyon,22.91,15.02,3.8,True,PROD10075
+76,Nimbus Leather Belt,apparel,Nimbus,31.55,17.54,4.0,True,PROD10076
+77,Halcyon Denim Jacket,apparel,Halcyon,57.16,36.33,4.8,True,PROD10077
+78,Marlow & Co Leather Belt,apparel,Marlow & Co,52.73,35.29,4.5,True,PROD10078
+79,Bluepeak Leather Belt,apparel,Bluepeak,44.66,29.59,3.9,True,PROD10079
+80,Aurex Yoga Pants,apparel,Aurex,30.21,14.4,3.7,True,PROD10080
+81,Cedar Grove Denim Jacket,apparel,Cedar Grove,60.0,34.42,3.6,True,PROD10081
+82,Halcyon Wool Sweater,apparel,Halcyon,27.27,12.96,4.8,True,PROD10082
+83,Trueform Wool Sweater,apparel,Trueform,43.88,27.36,4.9,True,PROD10083
+84,Bluepeak Hooded Sweatshirt,apparel,Bluepeak,21.81,10.02,3.9,True,PROD10084
+85,Marlow & Co Denim Jacket,apparel,Marlow & Co,48.19,26.65,4.1,True,PROD10085
+86,Nimbus Yoga Pants,apparel,Nimbus,13.84,8.7,3.8,False,PROD10086
+87,Verdant Hooded Sweatshirt,apparel,Verdant,22.0,12.62,4.1,True,PROD10087
+88,Trueform Running Shoes,apparel,Trueform,22.43,10.29,4.4,True,PROD10088
+89,Marlow & Co Denim Jacket,apparel,Marlow & Co,15.9,7.21,4.7,False,PROD10089
+90,Cedar Grove Leather Belt,apparel,Cedar Grove,8.0,4.51,4.2,True,PROD10090
+91,Nimbus Wool Sweater,apparel,Nimbus,15.99,10.22,3.9,True,PROD10091
+92,Northline Leather Belt,apparel,Northline,15.28,7.23,3.4,True,PROD10092
+93,Verdant Rain Jacket,apparel,Verdant,9.99,5.21,3.7,True,PROD10093
+94,Marlow & Co Cotton T-Shirt,apparel,Marlow & Co,40.95,27.49,4.4,True,PROD10094
+95,Marlow & Co Cotton T-Shirt,apparel,Marlow & Co,11.14,6.48,4.2,True,PROD10095
+96,Bluepeak Denim Jacket,apparel,Bluepeak,20.51,9.72,3.7,True,PROD10096
+97,Trueform Running Shoes,apparel,Trueform,27.4,13.02,4.3,True,PROD10097
+98,Verdant Slim Fit Jeans,apparel,Verdant,26.44,17.43,4.6,True,PROD10098
+99,Cedar Grove Leather Belt,apparel,Cedar Grove,24.93,14.29,4.033333333333332,False,PROD10099
+100,Verdant Denim Jacket,apparel,Verdant,54.02,30.99,4.2,True,PROD10100
+101,Verdant Yoga Pants,apparel,Verdant,23.2,15.29,5.0,False,PROD10101
+102,Aurex Hooded Sweatshirt,apparel,Aurex,30.05,13.8,4.8,True,PROD10102
+103,Kensho Baseball Cap,apparel,Kensho,28.9,18.72,4.2,True,PROD10103
+104,Northline Slim Fit Jeans,apparel,Northline,16.22,10.83,3.4,True,PROD10104
+105,Marlow & Co Wool Sweater,apparel,Marlow & Co,22.11,10.74,4.6,True,PROD10105
+106,Nimbus Hooded Sweatshirt,apparel,Nimbus,16.96,8.07,4.2,False,PROD10106
+107,Verdant Cotton T-Shirt,apparel,Verdant,17.4,8.88,4.4,True,PROD10107
+108,Nimbus Hooded Sweatshirt,apparel,Nimbus,29.23,18.56,4.3,True,PROD10108
+109,Cedar Grove Hooded Sweatshirt,apparel,Cedar Grove,60.0,38.57,4.2,False,PROD10109
+110,Bluepeak Wool Sweater,apparel,Bluepeak,8.0,4.3,4.142857142857143,True,PROD10110
+111,Bluepeak Wool Sweater,apparel,Bluepeak,16.7,7.71,3.8,True,PROD10111
+112,Verdant Denim Jacket,apparel,Verdant,8.57,4.44,4.6,True,PROD10112
+113,Kensho Rain Jacket,apparel,Kensho,16.96,11.45,4.4,True,PROD10113
+114,Verdant Slim Fit Jeans,apparel,Verdant,60.0,33.75,3.9,True,PROD10114
+115,Bluepeak Hooded Sweatshirt,apparel,Bluepeak,22.86,15.44,5.0,True,PROD10115
+116,Aurex Cotton T-Shirt,apparel,Aurex,39.63,18.77,3.7,True,PROD10116
+117,Cedar Grove Rain Jacket,apparel,Cedar Grove,23.27,13.5,4.2,True,PROD10117
+118,Cedar Grove Wool Sweater,apparel,Cedar Grove,30.08,15.69,3.9,False,PROD10118
+119,Marlow & Co Cotton T-Shirt,apparel,Marlow & Co,16.26,10.55,4.33,False,PROD10119
+120,Halcyon Running Shoes,apparel,Halcyon,52.38,30.09,4.5,True,PROD10120
+121,Verdant Hooded Sweatshirt,apparel,Verdant,30.48,17.83,4.0,True,PROD10121
+122,Trueform Hooded Sweatshirt,apparel,Trueform,19.67,9.34,3.5,False,PROD10122
+123,Bluepeak Slim Fit Jeans,apparel,Bluepeak,32.63,16.57,3.9,True,PROD10123
+124,Aurex Running Shoes,apparel,Aurex,44.32,28.19,4.2,True,PROD10124
+125,Nimbus Hooded Sweatshirt,apparel,Nimbus,60.0,38.98,4.6,True,PROD10125
+126,Verdant Yoga Pants,apparel,Verdant,60.0,34.72996027352299,4.4,True,PROD10126
+127,Trueform Rain Jacket,apparel,Trueform,27.52,16.43,3.7,True,PROD10127
+128,Halcyon Denim Jacket,apparel,Halcyon,17.16,8.23,4.0,True,PROD10128
+129,Kensho Slim Fit Jeans,apparel,Kensho,20.1,10.63,4.6,True,PROD10129
+130,Cedar Grove Cotton T-Shirt,apparel,Cedar Grove,17.77,10.06,4.1,True,PROD10130
+131,Aurex Running Shoes,apparel,Aurex,22.36,13.62,3.7,False,PROD10131
+132,Aurex Yoga Pants,apparel,Aurex,30.94,17.5,4.6,True,PROD10132
+133,Nimbus Rain Jacket,apparel,Nimbus,34.76,18.03,4.3,False,PROD10133
+134,Halcyon Cotton T-Shirt,apparel,Halcyon,32.59,16.79,4.2,True,PROD10134
+135,Halcyon Yoga Pants,apparel,Halcyon,44.71,26.17,3.4,True,PROD10135
+136,Aurex Cotton T-Shirt,apparel,Aurex,27.88,17.84,4.7,True,PROD10136
+137,Nimbus Baseball Cap,apparel,Nimbus,47.54,31.68,4.6,True,PROD10137
+138,Verdant Yoga Pants,apparel,Verdant,15.4,10.35,3.7,True,PROD10138
+139,Marlow & Co Cotton T-Shirt,apparel,Marlow & Co,8.09,5.41,4.4,True,PROD10139
+140,Halcyon Running Shoes,apparel,Halcyon,11.12,7.47,4.5,True,PROD10140
+141,Marlow & Co Hooded Sweatshirt,apparel,Marlow & Co,60.0,35.67,3.9,True,PROD10141
+142,Trueform Wool Sweater,apparel,Trueform,23.65,15.15,4.5,False,PROD10142
+143,Verdant Leather Belt,apparel,Verdant,60.0,36.78,4.3,True,PROD10143
+144,Northline Baseball Cap,apparel,Northline,20.87,10.39,3.6,True,PROD10144
+145,Nimbus Yoga Pants,apparel,Nimbus,33.08,15.81,4.3,True,PROD10145
+146,Marlow & Co Wool Sweater,apparel,Marlow & Co,38.39,22.74,4.7,True,PROD10146
+147,Nimbus Slim Fit Jeans,apparel,Nimbus,37.01,21.47,4.2,False,PROD10147
+148,Marlow & Co Hooded Sweatshirt,apparel,Marlow & Co,18.17,12.34,3.8,True,PROD10148
+149,Verdant Denim Jacket,apparel,Verdant,28.5,14.19,4.0,False,PROD10149
+150,Bluepeak Wool Sweater,apparel,Bluepeak,53.04,26.78,4.8,True,PROD10150
+151,Verdant Air Fryer,home & kitchen,Verdant,17.95,10.13,4.4,True,PROD10151
+152,Bluepeak Blender,home & kitchen,Bluepeak,14.7,7.24,4.0,True,PROD10152
+153,Cedar Grove Table Lamp,home & kitchen,Cedar Grove,12.96,7.3,4.4,True,PROD10153
+154,Verdant Blender,home & kitchen,Verdant,22.04,11.12,4.7,True,PROD10154
+155,Northline Air Fryer,home & kitchen,Northline,70.77,37.75,4.0,True,PROD10155
+156,Kensho Non-Stick Pan,home & kitchen,Kensho,19.52,9.57,4.2,True,PROD10156
+157,Kensho Coffee Maker,home & kitchen,Kensho,15.26,10.36,4.7,False,PROD10157
+158,Trueform Air Fryer,home & kitchen,Trueform,17.95,9.4,4.5,True,PROD10158
+159,Nimbus Blender,home & kitchen,Nimbus,67.71,40.39,3.9,True,PROD10159
+160,Northline Throw Pillow,home & kitchen,Northline,21.25,11.527810020505306,3.6,True,PROD10160
+161,Nimbus Cutting Board,home & kitchen,Nimbus,31.68,21.51,4.6,False,PROD10161
+162,Bluepeak Table Lamp,home & kitchen,Bluepeak,64.39,35.06,4.25,True,PROD10162
+163,Northline Throw Pillow,home & kitchen,Northline,25.45,14.12,4.2,False,PROD10163
+164,Nimbus Throw Pillow,home & kitchen,Nimbus,48.73,29.53,4.2,True,PROD10164
+165,Trueform Cutting Board,home & kitchen,Trueform,6.6,3.58,4.4,True,PROD10165
+166,Northline Non-Stick Pan,home & kitchen,Northline,90.0,46.19,4.2,True,PROD10166
+167,Cedar Grove Non-Stick Pan,home & kitchen,Cedar Grove,33.02,20.61,4.6,True,PROD10167
+168,Bluepeak Blender,home & kitchen,Bluepeak,42.46,23.58,3.9,True,PROD10168
+169,Marlow & Co Throw Pillow,home & kitchen,Marlow & Co,13.33,6.28,4.1,True,PROD10169
+170,Halcyon Throw Pillow,home & kitchen,Halcyon,21.49,10.72,3.8,False,PROD10170
+171,Northline Table Lamp,home & kitchen,Northline,30.75,18.4,4.5,True,PROD10171
+172,Marlow & Co Blender,home & kitchen,Marlow & Co,31.78,20.37,4.033333333333333,True,PROD10172
+173,Marlow & Co Table Lamp,home & kitchen,Marlow & Co,89.57,41.89,3.6,True,PROD10173
+174,Nimbus Cutting Board,home & kitchen,Nimbus,34.72,21.7,4.6,True,PROD10174
+175,Kensho Cutlery Set,home & kitchen,Kensho,14.67,7.32,4.9,True,PROD10175
+176,Halcyon Blender,home & kitchen,Halcyon,34.51,23.46,4.5,False,PROD10176
+177,Cedar Grove Storage Bins,home & kitchen,Cedar Grove,15.24,10.05,4.3,True,PROD10177
+178,Northline Cutting Board,home & kitchen,Northline,30.55,14.59,4.3,True,PROD10178
+179,Kensho Cutting Board,home & kitchen,Kensho,28.57,13.37,3.9,True,PROD10179
+180,Trueform Throw Pillow,home & kitchen,Trueform,22.07,10.67,3.3,True,PROD10180
+181,Bluepeak Cutlery Set,home & kitchen,Bluepeak,15.24,7.78,4.5,True,PROD10181
+182,Bluepeak Cutlery Set,home & kitchen,Bluepeak,16.85,10.59,4.8,False,PROD10182
+183,Northline Coffee Maker,home & kitchen,Northline,21.67,13.05,3.5,True,PROD10183
+184,Cedar Grove Table Lamp,home & kitchen,Cedar Grove,31.93,20.72,4.2,False,PROD10184
+185,Northline Throw Pillow,home & kitchen,Northline,17.49,9.67,4.3,True,PROD10185
+186,Bluepeak Bath Towel Set,home & kitchen,Bluepeak,16.83,10.46,4.1,False,PROD10186
+187,Nimbus Throw Pillow,home & kitchen,Nimbus,33.5,15.74,4.3,False,PROD10187
+188,Cedar Grove Non-Stick Pan,home & kitchen,Cedar Grove,35.24,23.33,4.5,True,PROD10188
+189,Verdant Throw Pillow,home & kitchen,Verdant,11.78,7.82,4.6,True,PROD10189
+190,Aurex Cutting Board,home & kitchen,Aurex,38.56,21.82,4.1,True,PROD10190
+191,Kensho Table Lamp,home & kitchen,Kensho,53.11,35.88,4.5,False,PROD10191
+192,Nimbus Blender,home & kitchen,Nimbus,17.91,10.139732745144498,3.9,True,PROD10192
+193,Halcyon Coffee Maker,home & kitchen,Halcyon,20.27,11.89,4.5,True,PROD10193
+194,Kensho Blender,home & kitchen,Kensho,10.28,5.69,4.2,True,PROD10194
+195,Bluepeak Air Fryer,home & kitchen,Bluepeak,90.0,56.38,4.3,True,PROD10195
+196,Verdant Bath Towel Set,home & kitchen,Verdant,25.9,14.99,3.9,True,PROD10196
+197,Northline Air Fryer,home & kitchen,Northline,13.1,7.76,4.6,True,PROD10197
+198,Trueform Air Fryer,home & kitchen,Trueform,26.62,14.03,4.4,True,PROD10198
+199,Nimbus Throw Pillow,home & kitchen,Nimbus,27.37,12.34,4.6,False,PROD10199
+200,Nimbus Bath Towel Set,home & kitchen,Nimbus,13.42,7.81,4.1,False,PROD10200
+201,Cedar Grove Coffee Maker,home & kitchen,Cedar Grove,58.28,31.68,4.5,True,PROD10201
+202,Cedar Grove Non-Stick Pan,home & kitchen,Cedar Grove,19.37,11.0,3.8,True,PROD10202
+203,Cedar Grove Storage Bins,home & kitchen,Cedar Grove,19.35,11.9,4.3,False,PROD10203
+204,Cedar Grove Bath Towel Set,home & kitchen,Cedar Grove,15.99,9.72,3.9,True,PROD10204
+205,Nimbus Bath Towel Set,home & kitchen,Nimbus,27.13,16.99,4.0,True,PROD10205
+206,Bluepeak Cutting Board,home & kitchen,Bluepeak,26.53,13.15,4.1,True,PROD10206
+207,Cedar Grove Cutting Board,home & kitchen,Cedar Grove,31.65,18.45,4.2700000000000005,True,PROD10207
+208,Aurex Non-Stick Pan,home & kitchen,Aurex,31.98,18.81,3.7,True,PROD10208
+209,Verdant Non-Stick Pan,home & kitchen,Verdant,90.0,44.15,4.0,True,PROD10209
+210,Trueform Table Lamp,home & kitchen,Trueform,45.58,21.35,4.4,True,PROD10210
+211,Bluepeak Throw Pillow,home & kitchen,Bluepeak,9.1,5.83,4.3,True,PROD10211
+212,Nimbus Air Fryer,home & kitchen,Nimbus,45.38,27.59,4.7,True,PROD10212
+213,Verdant Cutlery Set,home & kitchen,Verdant,35.38,21.9,4.4,True,PROD10213
+214,Marlow & Co Coffee Maker,home & kitchen,Marlow & Co,73.93,33.54,4.4,True,PROD10214
+215,Nimbus Coffee Maker,home & kitchen,Nimbus,50.06,26.12,4.2,False,PROD10215
+216,Verdant Throw Pillow,home & kitchen,Verdant,28.21,13.51,3.4,True,PROD10216
+217,Trueform Cutlery Set,home & kitchen,Trueform,44.41,20.28,4.3,True,PROD10217
+218,Aurex Storage Bins,home & kitchen,Aurex,35.61,17.81,4.5,True,PROD10218
+219,Nimbus Blender,home & kitchen,Nimbus,26.79,12.39,4.4,True,PROD10219
+220,Kensho Cutting Board,home & kitchen,Kensho,28.39,15.5,4.4,True,PROD10220
+221,Aurex Cutlery Set,home & kitchen,Aurex,6.0,4.02,3.8,True,PROD10221
+222,Northline Non-Stick Pan,home & kitchen,Northline,32.7,14.96,4.0,True,PROD10222
+223,Aurex Bath Towel Set,home & kitchen,Aurex,44.34,25.1,4.4,True,PROD10223
+224,Cedar Grove Cutlery Set,home & kitchen,Cedar Grove,58.58,31.96,4.2,True,PROD10224
+225,Bluepeak Non-Stick Pan,home & kitchen,Bluepeak,14.04,8.78,4.25,True,PROD10225
+226,Northline Electric Toothbrush,beauty & personal care,Northline,24.09,12.84,4.3,True,PROD10226
+227,Aurex Facial Cleanser,beauty & personal care,Aurex,40.0,23.73,4.2,False,PROD10227
+228,Kensho Facial Cleanser,beauty & personal care,Kensho,9.33,5.49,4.45,True,PROD10228
+229,Northline Electric Toothbrush,beauty & personal care,Northline,8.81,4.51,4.2,True,PROD10229
+230,Nimbus Facial Cleanser,beauty & personal care,Nimbus,25.54,16.99,4.7,False,PROD10230
+231,Aurex Sunscreen Spf50,beauty & personal care,Aurex,13.55,8.8,4.8,True,PROD10231
+232,Verdant Sunscreen Spf50,beauty & personal care,Verdant,12.91,7.73,4.2,True,PROD10232
+233,Bluepeak Electric Toothbrush,beauty & personal care,Bluepeak,20.89,11.03,4.0,True,PROD10233
+234,Nimbus Body Lotion,beauty & personal care,Nimbus,13.55,7.39,4.7,True,PROD10234
+235,Marlow & Co Lip Balm Set,beauty & personal care,Marlow & Co,25.71,13.04,3.8,False,PROD10235
+236,Marlow & Co Lip Balm Set,beauty & personal care,Marlow & Co,40.0,22.64,3.7,True,PROD10236
+237,Aurex Electric Toothbrush,beauty & personal care,Aurex,37.09,23.42,5.0,True,PROD10237
+238,Verdant Hair Dryer,beauty & personal care,Verdant,27.91,18.72,4.0,True,PROD10238
+239,Verdant Lip Balm Set,beauty & personal care,Verdant,24.13,15.88,4.1,True,PROD10239
+240,Northline Lip Balm Set,beauty & personal care,Northline,40.0,26.48,3.9,True,PROD10240
+241,Halcyon Nail Care Kit,beauty & personal care,Halcyon,40.0,23.91,4.3,True,PROD10241
+242,Trueform Lip Balm Set,beauty & personal care,Trueform,28.99,14.18,4.3,True,PROD10242
+243,Aurex Perfume,beauty & personal care,Aurex,25.94,14.36,4.2,True,PROD10243
+244,Nimbus Sunscreen Spf50,beauty & personal care,Nimbus,40.0,25.54,4.3,True,PROD10244
+245,Halcyon Sunscreen Spf50,beauty & personal care,Halcyon,35.53,22.59,4.2,False,PROD10245
+246,Marlow & Co Shampoo,beauty & personal care,Marlow & Co,16.81,10.57,3.8,True,PROD10246
+247,Northline Lip Balm Set,beauty & personal care,Northline,19.45,13.13,3.8,True,PROD10247
+248,Northline Body Lotion,beauty & personal care,Northline,10.9,5.42,4.6,True,PROD10248
+249,Verdant Hair Dryer,beauty & personal care,Verdant,28.87,17.87,3.3,True,PROD10249
+250,Halcyon Body Lotion,beauty & personal care,Halcyon,15.66,9.75,4.1,True,PROD10250
+251,Kensho Sunscreen Spf50,beauty & personal care,Kensho,5.41,2.52,4.5,True,PROD10251
+252,Cedar Grove Lip Balm Set,beauty & personal care,Cedar Grove,13.54,6.68,4.1,True,PROD10252
+253,Trueform Hair Dryer,beauty & personal care,Trueform,19.9,11.29,4.2,True,PROD10253
+254,Halcyon Nail Care Kit,beauty & personal care,Halcyon,13.15,6.96,4.2,True,PROD10254
+255,Aurex Electric Toothbrush,beauty & personal care,Aurex,11.69,7.22,4.2,False,PROD10255
+256,Nimbus Nail Care Kit,beauty & personal care,Nimbus,20.53,10.54,4.4,True,PROD10256
+257,Bluepeak Perfume,beauty & personal care,Bluepeak,36.09,21.05,3.9,False,PROD10257
+258,Marlow & Co Electric Toothbrush,beauty & personal care,Marlow & Co,17.29,7.93,4.1,False,PROD10258
+259,Kensho Sunscreen Spf50,beauty & personal care,Kensho,24.15,15.81,3.8,False,PROD10259
+260,Marlow & Co Lip Balm Set,beauty & personal care,Marlow & Co,18.31,8.7,4.0,True,PROD10260
+261,Cedar Grove Body Lotion,beauty & personal care,Cedar Grove,19.08,12.73,4.5,True,PROD10261
+262,Bluepeak Shampoo,beauty & personal care,Bluepeak,40.0,27.04,4.0125,True,PROD10262
+263,Bluepeak Electric Toothbrush,beauty & personal care,Bluepeak,40.0,26.95,4.1,True,PROD10263
+264,Verdant Vitamin C Serum,beauty & personal care,Verdant,28.78,17.09,4.0,True,PROD10264
+265,Halcyon Nail Care Kit,beauty & personal care,Halcyon,40.0,18.18,4.6,True,PROD10265
+266,Halcyon Lip Balm Set,beauty & personal care,Halcyon,40.0,18.38,4.3,True,PROD10266
+267,Verdant Sunscreen Spf50,beauty & personal care,Verdant,14.25,8.260896621886284,4.121428571428571,True,PROD10267
+268,Aurex Hair Dryer,beauty & personal care,Aurex,40.0,20.16,4.1,True,PROD10268
+269,Kensho Electric Toothbrush,beauty & personal care,Kensho,13.77,8.47,4.6,True,PROD10269
+270,Verdant Electric Toothbrush,beauty & personal care,Verdant,22.86,12.59,4.4,True,PROD10270
+271,Bluepeak Electric Toothbrush,beauty & personal care,Bluepeak,40.0,25.81,4.0,True,PROD10271
+272,Verdant Hair Dryer,beauty & personal care,Verdant,40.0,25.29,4.2,True,PROD10272
+273,Kensho Electric Toothbrush,beauty & personal care,Kensho,19.05,10.32,4.3,True,PROD10273
+274,Bluepeak Shampoo,beauty & personal care,Bluepeak,22.2,11.44,4.3,True,PROD10274
+275,Verdant Lip Balm Set,beauty & personal care,Verdant,13.63,6.47,3.7,True,PROD10275
+276,Nimbus Facial Cleanser,beauty & personal care,Nimbus,34.39,17.92,4.4,True,PROD10276
+277,Verdant Electric Toothbrush,beauty & personal care,Verdant,40.0,21.49,4.1,True,PROD10277
+278,Trueform Electric Toothbrush,beauty & personal care,Trueform,20.35,10.47,4.7,True,PROD10278
+279,Verdant Perfume,beauty & personal care,Verdant,40.0,25.59,4.8,True,PROD10279
+280,Nimbus Facial Cleanser,beauty & personal care,Nimbus,20.9,12.08,4.3,True,PROD10280
+281,Kensho Lip Balm Set,beauty & personal care,Kensho,12.64,6.27,4.7,True,PROD10281
+282,Bluepeak Shampoo,beauty & personal care,Bluepeak,40.0,19.29,4.5,True,PROD10282
+283,Halcyon Shampoo,beauty & personal care,Halcyon,39.68,24.18,4.5,True,PROD10283
+284,Bluepeak Vitamin C Serum,beauty & personal care,Bluepeak,24.01,15.65,3.3,True,PROD10284
+285,Northline Shampoo,beauty & personal care,Northline,24.45,15.94,4.0,True,PROD10285
+286,Aurex Facial Cleanser,beauty & personal care,Aurex,9.18,5.65,4.2,True,PROD10286
+287,Verdant Vitamin C Serum,beauty & personal care,Verdant,32.11,16.85,4.121428571428571,True,PROD10287
+288,Marlow & Co Body Lotion,beauty & personal care,Marlow & Co,19.61,9.21,3.6,False,PROD10288
+289,Kensho Hair Dryer,beauty & personal care,Kensho,18.29,11.06,4.45,True,PROD10289
+290,Verdant Vitamin C Serum,beauty & personal care,Verdant,30.48,14.01,5.0,True,PROD10290
+291,Verdant Electric Toothbrush,beauty & personal care,Verdant,38.97,20.76,3.6,True,PROD10291
+292,Aurex Lip Balm Set,beauty & personal care,Aurex,36.26,20.96,5.0,False,PROD10292
+293,Marlow & Co Sunscreen Spf50,beauty & personal care,Marlow & Co,32.81,20.23,4.5,True,PROD10293
+294,Kensho Perfume,beauty & personal care,Kensho,19.53,12.36,4.8,True,PROD10294
+295,Bluepeak Hair Dryer,beauty & personal care,Bluepeak,40.0,24.05,4.0,True,PROD10295
+296,Verdant Lip Balm Set,beauty & personal care,Verdant,40.0,25.33,3.9,True,PROD10296
+297,Halcyon Shampoo,beauty & personal care,Halcyon,10.44,5.41,4.2,True,PROD10297
+298,Verdant Vitamin C Serum,beauty & personal care,Verdant,10.82,6.17,4.4,True,PROD10298
+299,Marlow & Co Shampoo,beauty & personal care,Marlow & Co,40.0,26.53,2.9,True,PROD10299
+300,Halcyon Perfume,beauty & personal care,Halcyon,40.0,18.59,4.1,True,PROD10300
+301,Trueform Water Bottle,sports & outdoors,Trueform,40.51,26.24,4.5,True,PROD10301
+302,Trueform Water Bottle,sports & outdoors,Trueform,30.85,17.97,3.9,True,PROD10302
+303,Bluepeak Water Bottle,sports & outdoors,Bluepeak,44.0,28.54,4.2,False,PROD10303
+304,Marlow & Co Hiking Backpack,sports & outdoors,Marlow & Co,18.56,10.79,4.0,True,PROD10304
+305,Northline Dumbbell Set,sports & outdoors,Northline,21.63,10.35,4.6,True,PROD10305
+306,Verdant Foam Roller,sports & outdoors,Verdant,24.99,16.19,5.0,False,PROD10306
+307,Nimbus Bike Helmet,sports & outdoors,Nimbus,16.11,8.57,4.4,True,PROD10307
+308,Marlow & Co Camping Tent,sports & outdoors,Marlow & Co,31.1,19.6,4.1,False,PROD10308
+309,Trueform Bike Helmet,sports & outdoors,Trueform,73.61,47.92,4.4,True,PROD10309
+310,Verdant Water Bottle,sports & outdoors,Verdant,23.13,14.77,3.9,True,PROD10310
+311,Nimbus Dumbbell Set,sports & outdoors,Nimbus,51.86,24.14,3.8,False,PROD10311
+312,Northline Resistance Bands,sports & outdoors,Northline,89.07,47.27,4.1,True,PROD10312
+313,Halcyon Resistance Bands,sports & outdoors,Halcyon,57.82,37.27,3.8,False,PROD10313
+314,Northline Sleeping Bag,sports & outdoors,Northline,11.19,5.96,3.8,True,PROD10314
+315,Marlow & Co Water Bottle,sports & outdoors,Marlow & Co,14.5,6.78,3.6,True,PROD10315
+316,Bluepeak Resistance Bands,sports & outdoors,Bluepeak,53.06,26.73,3.9,True,PROD10316
+317,Trueform Hiking Backpack,sports & outdoors,Trueform,70.02,37.81,4.6,True,PROD10317
+318,Kensho Yoga Mat,sports & outdoors,Kensho,25.01,14.5,3.9,True,PROD10318
+319,Aurex Resistance Bands,sports & outdoors,Aurex,26.94,13.25,4.7,True,PROD10319
+320,Nimbus Hiking Backpack,sports & outdoors,Nimbus,23.43,11.03,4.2,True,PROD10320
+321,Verdant Jump Rope,sports & outdoors,Verdant,6.0,2.83,3.5,True,PROD10321
+322,Northline Camping Tent,sports & outdoors,Northline,24.07,16.18,4.157142857142857,True,PROD10322
+323,Verdant Camping Tent,sports & outdoors,Verdant,9.98,5.45,4.6,False,PROD10323
+324,Kensho Yoga Mat,sports & outdoors,Kensho,39.49,25.92,4.2,True,PROD10324
+325,Bluepeak Jump Rope,sports & outdoors,Bluepeak,83.6,45.81,5.0,True,PROD10325
+326,Aurex Camping Tent,sports & outdoors,Aurex,66.5,32.38,4.2,True,PROD10326
+327,Aurex Yoga Mat,sports & outdoors,Aurex,13.6,8.64,4.5,True,PROD10327
+328,Marlow & Co Water Bottle,sports & outdoors,Marlow & Co,100.0,57.89,4.7,True,PROD10328
+329,Trueform Jump Rope,sports & outdoors,Trueform,32.62,20.4,4.2,True,PROD10329
+330,Nimbus Bike Helmet,sports & outdoors,Nimbus,13.4,8.27,4.3,False,PROD10330
+331,Aurex Sleeping Bag,sports & outdoors,Aurex,21.89,10.89,3.7,True,PROD10331
+332,Aurex Hiking Backpack,sports & outdoors,Aurex,6.66,3.57,4.1,False,PROD10332
+333,Halcyon Bike Helmet,sports & outdoors,Halcyon,53.35,26.48,3.7,True,PROD10333
+334,Nimbus Sleeping Bag,sports & outdoors,Nimbus,26.07,16.47,4.1,False,PROD10334
+335,Cedar Grove Camping Tent,sports & outdoors,Cedar Grove,63.33,37.71,3.9,True,PROD10335
+336,Kensho Hiking Backpack,sports & outdoors,Kensho,100.0,58.84,3.9,True,PROD10336
+337,Northline Resistance Bands,sports & outdoors,Northline,7.3,3.56,4.3,True,PROD10337
+338,Northline Bike Helmet,sports & outdoors,Northline,20.87,9.43,3.9,True,PROD10338
+339,Nimbus Dumbbell Set,sports & outdoors,Nimbus,40.53,23.51,4.1,True,PROD10339
+340,Halcyon Yoga Mat,sports & outdoors,Halcyon,21.73,12.0,3.6,True,PROD10340
+341,Bluepeak Resistance Bands,sports & outdoors,Bluepeak,34.27,22.91,4.3,False,PROD10341
+342,Northline Yoga Mat,sports & outdoors,Northline,28.42,19.32,4.6,True,PROD10342
+343,Verdant Resistance Bands,sports & outdoors,Verdant,21.65,10.41,4.6,True,PROD10343
+344,Halcyon Resistance Bands,sports & outdoors,Halcyon,17.07,7.97,3.8,True,PROD10344
+345,Verdant Camping Tent,sports & outdoors,Verdant,31.22,17.88,4.1,False,PROD10345
+346,Kensho Yoga Mat,sports & outdoors,Kensho,32.9,20.9,4.9,True,PROD10346
+347,Nimbus Dumbbell Set,sports & outdoors,Nimbus,90.23,55.9,3.9,True,PROD10347
+348,Trueform Bike Helmet,sports & outdoors,Trueform,15.4,7.69,5.0,True,PROD10348
+349,Kensho Yoga Mat,sports & outdoors,Kensho,26.26,13.98,4.5,True,PROD10349
+350,Bluepeak Jump Rope,sports & outdoors,Bluepeak,22.44,12.59,4.6,False,PROD10350
+351,Bluepeak Hiking Backpack,sports & outdoors,Bluepeak,27.38,13.61,3.9,True,PROD10351
+352,Halcyon Hiking Backpack,sports & outdoors,Halcyon,20.75,10.01,4.0,True,PROD10352
+353,Aurex Yoga Mat,sports & outdoors,Aurex,18.26,12.15,4.2,False,PROD10353
+354,Nimbus Yoga Mat,sports & outdoors,Nimbus,13.44,6.9,4.1,False,PROD10354
+355,Aurex Resistance Bands,sports & outdoors,Aurex,35.78,22.66,3.4,True,PROD10355
+356,Kensho Resistance Bands,sports & outdoors,Kensho,51.35,28.99,3.8,True,PROD10356
+357,Trueform Foam Roller,sports & outdoors,Trueform,31.39,17.87,4.6,True,PROD10357
+358,Trueform Foam Roller,sports & outdoors,Trueform,78.7,43.58,4.0,False,PROD10358
+359,Marlow & Co Dumbbell Set,sports & outdoors,Marlow & Co,36.19,20.950843183497508,4.3,True,PROD10359
+360,Northline Bike Helmet,sports & outdoors,Northline,23.15,14.95,3.8,True,PROD10360
+361,Marlow & Co Dumbbell Set,sports & outdoors,Marlow & Co,37.72,23.18,3.6,True,PROD10361
+362,Cedar Grove Foam Roller,sports & outdoors,Cedar Grove,17.61,11.83,5.0,False,PROD10362
+363,Kensho Foam Roller,sports & outdoors,Kensho,35.29,20.79,4.3,True,PROD10363
+364,Marlow & Co Foam Roller,sports & outdoors,Marlow & Co,20.88,13.89,4.5,False,PROD10364
+365,Trueform Resistance Bands,sports & outdoors,Trueform,9.57,5.73,4.2,True,PROD10365
+366,Trueform Sleeping Bag,sports & outdoors,Trueform,18.89,10.27,3.5,False,PROD10366
+367,Halcyon Water Bottle,sports & outdoors,Halcyon,17.05,8.48,3.9,False,PROD10367
+368,Marlow & Co Foam Roller,sports & outdoors,Marlow & Co,12.6,7.13,4.5,True,PROD10368
+369,Kensho Foam Roller,sports & outdoors,Kensho,24.76,11.42,4.1,True,PROD10369
+370,Aurex Jump Rope,sports & outdoors,Aurex,31.8,18.17,4.0,False,PROD10370
+371,Aurex Yoga Mat,sports & outdoors,Aurex,9.88,4.87,5.0,True,PROD10371
+372,Cedar Grove Hiking Backpack,sports & outdoors,Cedar Grove,27.65,16.2,3.8,True,PROD10372
+373,Nimbus Foam Roller,sports & outdoors,Nimbus,19.76,10.91,4.3,True,PROD10373
+374,Cedar Grove Water Bottle,sports & outdoors,Cedar Grove,79.98,45.28,3.9,False,PROD10374
+375,Kensho Bike Helmet,sports & outdoors,Kensho,10.1,5.33,4.7,True,PROD10375
+376,Trueform Travel Guide,books,Trueform,21.29,11.6,4.5,True,PROD10376
+377,Verdant Children'S Picture Book,books,Verdant,29.02,18.69,3.9,True,PROD10377
+378,Cedar Grove Cookbook,books,Cedar Grove,19.18,10.0,3.9,True,PROD10378
+379,Bluepeak Mystery Novel,books,Bluepeak,30.0,14.13,4.1,True,PROD10379
+380,Marlow & Co Biography,books,Marlow & Co,18.9,10.25,3.8,False,PROD10380
+381,Halcyon Poetry Collection,books,Halcyon,30.0,16.12,4.2,True,PROD10381
+382,Nimbus Self-Help Guide,books,Nimbus,30.0,14.11,4.0,True,PROD10382
+383,Nimbus Biography,books,Nimbus,20.78,12.64,4.0,True,PROD10383
+384,Nimbus Business Strategy Book,books,Nimbus,24.6,11.35,4.0,True,PROD10384
+385,Verdant Children'S Picture Book,books,Verdant,15.15,8.84219531211831,3.9,True,PROD10385
+386,Cedar Grove Travel Guide,books,Cedar Grove,10.97,6.94,3.9,True,PROD10386
+387,Halcyon Poetry Collection,books,Halcyon,17.1,9.69,4.6,True,PROD10387
+388,Kensho History Bestseller,books,Kensho,30.0,17.49,4.7,True,PROD10388
+389,Verdant Children'S Picture Book,books,Verdant,9.65,6.16,3.8,True,PROD10389
+390,Northline Business Strategy Book,books,Northline,30.0,16.49,3.8,True,PROD10390
+391,Nimbus Travel Guide,books,Nimbus,25.3,13.7,4.9,True,PROD10391
+392,Northline Mystery Novel,books,Northline,24.18,14.54,4.0,True,PROD10392
+393,Cedar Grove Poetry Collection,books,Cedar Grove,29.49,19.15,3.5,False,PROD10393
+394,Nimbus Biography,books,Nimbus,9.62,5.1,4.2,True,PROD10394
+395,Kensho Sci-Fi Anthology,books,Kensho,12.98,6.2,4.0,True,PROD10395
+396,Marlow & Co Self-Help Guide,books,Marlow & Co,12.56,7.28,3.9,True,PROD10396
+397,Verdant Self-Help Guide,books,Verdant,17.57,11.8,3.7,True,PROD10397
+398,Kensho Biography,books,Kensho,16.2,10.22,4.5,True,PROD10398
+399,Aurex Sci-Fi Anthology,books,Aurex,22.92,11.37,5.0,True,PROD10399
+400,Halcyon Mystery Novel,books,Halcyon,22.17,14.69,4.6,True,PROD10400
+401,Nimbus Mystery Novel,books,Nimbus,17.69,8.14,3.9,True,PROD10401
+402,Nimbus Mystery Novel,books,Nimbus,30.0,15.25,4.8,True,PROD10402
+403,Bluepeak Cookbook,books,Bluepeak,30.0,15.27,4.5,False,PROD10403
+404,Northline History Bestseller,books,Northline,11.38,6.55,4.2,True,PROD10404
+405,Verdant Sci-Fi Anthology,books,Verdant,25.01,15.23,4.084615384615384,True,PROD10405
+406,Trueform Self-Help Guide,books,Trueform,30.0,14.82,3.2,True,PROD10406
+407,Trueform Self-Help Guide,books,Trueform,23.3,11.83,3.8,False,PROD10407
+408,Kensho History Bestseller,books,Kensho,10.3,6.89,4.2,True,PROD10408
+409,Bluepeak History Bestseller,books,Bluepeak,30.0,13.63,4.1,True,PROD10409
+410,Cedar Grove Poetry Collection,books,Cedar Grove,29.45,14.83,3.8,False,PROD10410
+411,Cedar Grove Children'S Picture Book,books,Cedar Grove,24.89,11.88,5.0,True,PROD10411
+412,Halcyon History Bestseller,books,Halcyon,14.05,8.68,4.4,True,PROD10412
+413,Marlow & Co Cookbook,books,Marlow & Co,11.84,6.6,3.8,False,PROD10413
+414,Kensho History Bestseller,books,Kensho,30.0,15.0,4.6,True,PROD10414
+415,Northline History Bestseller,books,Northline,29.16,18.75,4.5,True,PROD10415
+416,Bluepeak Mystery Novel,books,Bluepeak,26.39,13.49,4.5,True,PROD10416
+417,Kensho Business Strategy Book,books,Kensho,30.0,19.45,4.1,True,PROD10417
+418,Nimbus Children'S Picture Book,books,Nimbus,8.78,4.58,4.3,False,PROD10418
+419,Nimbus Business Strategy Book,books,Nimbus,20.6,11.49,4.3,True,PROD10419
+420,Nimbus Children'S Picture Book,books,Nimbus,5.99,3.26,4.2,True,PROD10420
+421,Nimbus Self-Help Guide,books,Nimbus,30.0,17.26,3.9,True,PROD10421
+422,Nimbus Cookbook,books,Nimbus,30.0,15.54,4.0,True,PROD10422
+423,Cedar Grove Travel Guide,books,Cedar Grove,30.0,17.88,4.3,True,PROD10423
+424,Halcyon Poetry Collection,books,Halcyon,19.77,10.74,3.8,False,PROD10424
+425,Aurex Cookbook,books,Aurex,24.08,15.37,3.9,False,PROD10425
+426,Verdant Sci-Fi Anthology,books,Verdant,30.0,14.56,4.3,True,PROD10426
+427,Nimbus History Bestseller,books,Nimbus,14.87,9.15,4.4,True,PROD10427
+428,Cedar Grove Biography,books,Cedar Grove,27.78,18.41,3.5,True,PROD10428
+429,Northline Cookbook,books,Northline,9.93,6.58,4.6,True,PROD10429
+430,Verdant Travel Guide,books,Verdant,30.0,16.56,4.8,True,PROD10430
+431,Verdant Sci-Fi Anthology,books,Verdant,26.21,15.49,4.4,True,PROD10431
+432,Kensho Mystery Novel,books,Kensho,24.74,16.61,4.6,True,PROD10432
+433,Verdant Business Strategy Book,books,Verdant,30.0,16.48,3.6,False,PROD10433
+434,Nimbus Children'S Picture Book,books,Nimbus,11.17,5.82,4.0,True,PROD10434
+435,Trueform Travel Guide,books,Trueform,28.24,17.7,3.8,False,PROD10435
+436,Northline Mystery Novel,books,Northline,24.09,13.96,4.0,True,PROD10436
+437,Verdant Mystery Novel,books,Verdant,30.0,13.62,4.3,True,PROD10437
+438,Nimbus Poetry Collection,books,Nimbus,30.0,14.59,3.1,True,PROD10438
+439,Nimbus Mystery Novel,books,Nimbus,23.56,15.31,4.3,True,PROD10439
+440,Nimbus Children'S Picture Book,books,Nimbus,18.24,9.96,4.6,True,PROD10440
+441,Bluepeak Poetry Collection,books,Bluepeak,30.0,16.77,4.4,True,PROD10441
+442,Kensho Poetry Collection,books,Kensho,26.9,17.88,4.7,True,PROD10442
+443,Trueform Travel Guide,books,Trueform,27.03,15.55,4.0,True,PROD10443
+444,Verdant Children'S Picture Book,books,Verdant,30.0,19.52,4.1,True,PROD10444
+445,Bluepeak Biography,books,Bluepeak,19.07,12.96,3.7,True,PROD10445
+446,Aurex Sci-Fi Anthology,books,Aurex,23.34,14.63,4.7,True,PROD10446
+447,Verdant Cookbook,books,Verdant,30.0,16.65,4.1,True,PROD10447
+448,Verdant Children'S Picture Book,books,Verdant,30.0,17.14,3.9,True,PROD10448
+449,Verdant Biography,books,Verdant,16.24,10.0,4.3,True,PROD10449
+450,Northline Mystery Novel,books,Northline,30.0,15.1,4.4,True,PROD10450
+451,Trueform Board Game,toys & games,Trueform,23.8,14.77,3.9,False,PROD10451
+452,Cedar Grove Puzzle 1000Pc,toys & games,Cedar Grove,6.24,2.93,4.0,True,PROD10452
+453,Kensho Outdoor Playset,toys & games,Kensho,30.68,19.42,4.220000000000001,True,PROD10453
+454,Trueform Building Blocks Set,toys & games,Trueform,17.35,9.24,3.9,True,PROD10454
+455,Kensho Puzzle 1000Pc,toys & games,Kensho,22.72,15.07,4.1,False,PROD10455
+456,Northline Plush Toy,toys & games,Northline,22.31,13.27,4.2,False,PROD10456
+457,Verdant Educational Tablet Toy,toys & games,Verdant,20.03,9.29,4.6,True,PROD10457
+458,Bluepeak Puzzle 1000Pc,toys & games,Bluepeak,49.59,29.81,3.8,True,PROD10458
+459,Kensho Action Figure,toys & games,Kensho,22.91,12.55,3.8,True,PROD10459
+460,Verdant Craft Kit,toys & games,Verdant,26.91,16.62,4.3,True,PROD10460
+461,Marlow & Co Outdoor Playset,toys & games,Marlow & Co,38.05,19.86,3.2,True,PROD10461
+462,Halcyon Remote Control Car,toys & games,Halcyon,30.54,19.91,3.8,True,PROD10462
+463,Halcyon Board Game,toys & games,Halcyon,9.45,6.01,4.5,True,PROD10463
+464,Marlow & Co Puzzle 1000Pc,toys & games,Marlow & Co,50.0,24.3,3.9,True,PROD10464
+465,Kensho Board Game,toys & games,Kensho,10.65,5.54,4.4,True,PROD10465
+466,Aurex Puzzle 1000Pc,toys & games,Aurex,30.16,15.81,4.2,True,PROD10466
+467,Northline Puzzle 1000Pc,toys & games,Northline,34.39,16.94,4.1,True,PROD10467
+468,Halcyon Craft Kit,toys & games,Halcyon,10.63,6.22,4.2,True,PROD10468
+469,Halcyon Card Game,toys & games,Halcyon,29.72,17.69,3.5,True,PROD10469
+470,Marlow & Co Building Blocks Set,toys & games,Marlow & Co,48.16,22.31,4.0,True,PROD10470
+471,Northline Action Figure,toys & games,Northline,8.7,5.88,3.4,True,PROD10471
+472,Nimbus Card Game,toys & games,Nimbus,25.52,15.54,4.3,True,PROD10472
+473,Cedar Grove Remote Control Car,toys & games,Cedar Grove,39.09,22.58,4.2,False,PROD10473
+474,Bluepeak Craft Kit,toys & games,Bluepeak,38.4,20.53,3.5,True,PROD10474
+475,Trueform Educational Tablet Toy,toys & games,Trueform,11.16,6.12,4.4,True,PROD10475
+476,Northline Puzzle 1000Pc,toys & games,Northline,29.49,16.11,4.2,True,PROD10476
+477,Northline Craft Kit,toys & games,Northline,15.16,7.15,4.7,True,PROD10477
+478,Aurex Puzzle 1000Pc,toys & games,Aurex,20.85,9.71,4.8,True,PROD10478
+479,Bluepeak Action Figure,toys & games,Bluepeak,50.0,26.85,3.8,True,PROD10479
+480,Verdant Puzzle 1000Pc,toys & games,Verdant,45.39,28.63,4.6,True,PROD10480
+481,Verdant Remote Control Car,toys & games,Verdant,50.0,23.5,4.4,True,PROD10481
+482,Aurex Remote Control Car,toys & games,Aurex,32.71,15.99,4.1,True,PROD10482
+483,Nimbus Puzzle 1000Pc,toys & games,Nimbus,47.92,31.38,4.1,True,PROD10483
+484,Verdant Action Figure,toys & games,Verdant,4.77,2.42,3.6,False,PROD10484
+485,Kensho Plush Toy,toys & games,Kensho,14.46,8.4,4.2,False,PROD10485
+486,Halcyon Building Blocks Set,toys & games,Halcyon,39.9,25.74,3.8,True,PROD10486
+487,Cedar Grove Card Game,toys & games,Cedar Grove,17.86,11.88,3.9,False,PROD10487
+488,Kensho Action Figure,toys & games,Kensho,34.62,20.67,4.6,False,PROD10488
+489,Marlow & Co Educational Tablet Toy,toys & games,Marlow & Co,14.32,8.5,3.8,True,PROD10489
+490,Northline Action Figure,toys & games,Northline,22.93,13.37,4.1,False,PROD10490
+491,Marlow & Co Outdoor Playset,toys & games,Marlow & Co,10.44,5.14,3.9,True,PROD10491
+492,Halcyon Board Game,toys & games,Halcyon,34.94,19.38,4.2,True,PROD10492
+493,Trueform Card Game,toys & games,Trueform,28.6,18.34,4.5,False,PROD10493
+494,Verdant Card Game,toys & games,Verdant,50.0,26.62,4.2,True,PROD10494
+495,Northline Card Game,toys & games,Northline,28.65,17.72,4.1,True,PROD10495
+496,Trueform Plush Toy,toys & games,Trueform,16.29,9.28,4.2,True,PROD10496
+497,Verdant Card Game,toys & games,Verdant,23.87,11.19,4.0,True,PROD10497
+498,Cedar Grove Building Blocks Set,toys & games,Cedar Grove,16.25,8.88,4.4,True,PROD10498
+499,Nimbus Educational Tablet Toy,toys & games,Nimbus,26.55,15.36,4.1,True,PROD10499
+500,Trueform Educational Tablet Toy,toys & games,Trueform,46.02,26.46,4.4,True,PROD10500
+501,Marlow & Co Board Game,toys & games,Marlow & Co,50.0,26.17,4.6,False,PROD10501
+502,Verdant Building Blocks Set,toys & games,Verdant,15.3,8.74,3.9,False,PROD10502
+503,Marlow & Co Action Figure,toys & games,Marlow & Co,50.0,33.79,4.3,True,PROD10503
+504,Nimbus Plush Toy,toys & games,Nimbus,16.95,8.14,3.5,True,PROD10504
+505,Nimbus Building Blocks Set,toys & games,Nimbus,50.0,30.56,4.0,True,PROD10505
+506,Nimbus Action Figure,toys & games,Nimbus,50.0,24.75,4.2,True,PROD10506
+507,Nimbus Remote Control Car,toys & games,Nimbus,31.71,18.48949680310636,3.8,True,PROD10507
+508,Halcyon Card Game,toys & games,Halcyon,50.0,29.22,4.2,False,PROD10508
+509,Aurex Action Figure,toys & games,Aurex,8.66,5.87,4.0,True,PROD10509
+510,Northline Board Game,toys & games,Northline,26.4,16.37,4.6,True,PROD10510
+511,Aurex Plush Toy,toys & games,Aurex,4.8,3.01,3.9,False,PROD10511
+512,Northline Puzzle 1000Pc,toys & games,Northline,12.49,6.97,3.9,True,PROD10512
+513,Nimbus Plush Toy,toys & games,Nimbus,18.69,10.44,4.2,False,PROD10513
+514,Nimbus Educational Tablet Toy,toys & games,Nimbus,34.42,23.11,4.0,False,PROD10514
+515,Trueform Plush Toy,toys & games,Trueform,22.38,15.15,4.8,True,PROD10515
+516,Halcyon Craft Kit,toys & games,Halcyon,28.64,17.83,4.0,True,PROD10516
+517,Trueform Board Game,toys & games,Trueform,26.37,15.36,4.3,True,PROD10517
+518,Nimbus Puzzle 1000Pc,toys & games,Nimbus,12.53,7.38,4.4,True,PROD10518
+519,Verdant Board Game,toys & games,Verdant,20.32,12.98,5.0,False,PROD10519
+520,Verdant Educational Tablet Toy,toys & games,Verdant,34.32,20.98,3.8,True,PROD10520
+521,Halcyon Board Game,toys & games,Halcyon,50.0,23.04,4.6,True,PROD10521
+522,Aurex Puzzle 1000Pc,toys & games,Aurex,34.51,19.49,3.9,False,PROD10522
+523,Trueform Outdoor Playset,toys & games,Trueform,30.5,17.99,4.4,True,PROD10523
+524,Cedar Grove Craft Kit,toys & games,Cedar Grove,22.73,15.3,4.8,False,PROD10524
+525,Northline Plush Toy,toys & games,Northline,50.0,26.92,4.2,True,PROD10525
+526,Marlow & Co Olive Oil,grocery,Marlow & Co,7.68,4.98,3.8,True,PROD10526
+527,Halcyon Organic Coffee Beans,grocery,Halcyon,23.35,15.22,4.3,True,PROD10527
+528,Nimbus Spice Set,grocery,Nimbus,9.18,5.78,4.0,True,PROD10528
+529,Cedar Grove Spice Set,grocery,Cedar Grove,25.0,11.83,4.6,True,PROD10529
+530,Nimbus Honey Jar,grocery,Nimbus,7.19,4.11,4.0,True,PROD10530
+531,Nimbus Sparkling Water Pack,grocery,Nimbus,25.0,15.35,4.2,False,PROD10531
+532,Northline Protein Bar Case,grocery,Northline,25.0,14.4,4.3,True,PROD10532
+533,Bluepeak Spice Set,grocery,Bluepeak,25.0,15.24,4.3,True,PROD10533
+534,Aurex Green Tea Box,grocery,Aurex,25.0,16.77,4.5,True,PROD10534
+535,Northline Spice Set,grocery,Northline,22.5,11.92,3.8,True,PROD10535
+536,Aurex Trail Mix,grocery,Aurex,25.0,14.23,4.0,False,PROD10536
+537,Verdant Protein Bar Case,grocery,Verdant,14.83,7.24,3.7,True,PROD10537
+538,Kensho Granola,grocery,Kensho,6.95,3.44,4.0,True,PROD10538
+539,Marlow & Co Olive Oil,grocery,Marlow & Co,9.69,4.41,4.8,True,PROD10539
+540,Cedar Grove Sparkling Water Pack,grocery,Cedar Grove,25.0,15.9,4.3,True,PROD10540
+541,Aurex Sparkling Water Pack,grocery,Aurex,25.0,14.67,4.6,True,PROD10541
+542,Bluepeak Spice Set,grocery,Bluepeak,25.0,16.53,3.8,True,PROD10542
+543,Nimbus Protein Bar Case,grocery,Nimbus,20.08,11.43,4.6,True,PROD10543
+544,Bluepeak Granola,grocery,Bluepeak,22.28,11.85,4.0,True,PROD10544
+545,Aurex Granola,grocery,Aurex,11.57,7.42,4.6,True,PROD10545
+546,Bluepeak Green Tea Box,grocery,Bluepeak,25.0,15.22,4.0,True,PROD10546
+547,Verdant Sparkling Water Pack,grocery,Verdant,19.17,10.96,3.9,True,PROD10547
+548,Aurex Honey Jar,grocery,Aurex,25.0,15.22,4.1,True,PROD10548
+549,Bluepeak Sparkling Water Pack,grocery,Bluepeak,25.0,12.33,5.0,True,PROD10549
+550,Bluepeak Honey Jar,grocery,Bluepeak,25.0,15.35,4.2,False,PROD10550
+551,Northline Granola,grocery,Northline,25.0,15.07,3.9,True,PROD10551
+552,Trueform Pasta Pack,grocery,Trueform,15.13,7.77,4.9,True,PROD10552
+553,Aurex Trail Mix,grocery,Aurex,25.0,16.43,4.5,True,PROD10553
+554,Trueform Granola,grocery,Trueform,25.0,12.72,4.1,True,PROD10554
+555,Cedar Grove Granola,grocery,Cedar Grove,25.0,16.31,3.7,True,PROD10555
+556,Trueform Sparkling Water Pack,grocery,Trueform,14.26,8.77,4.2,True,PROD10556
+557,Trueform Olive Oil,grocery,Trueform,25.0,14.34,3.7,True,PROD10557
+558,Aurex Trail Mix,grocery,Aurex,25.0,14.2,3.8,True,PROD10558
+559,Aurex Sparkling Water Pack,grocery,Aurex,21.73,10.65,4.4,True,PROD10559
+560,Nimbus Olive Oil,grocery,Nimbus,20.25,11.94,4.6,False,PROD10560
+561,Marlow & Co Spice Set,grocery,Marlow & Co,19.21,12.37,3.8,True,PROD10561
+562,Cedar Grove Organic Coffee Beans,grocery,Cedar Grove,17.25,9.594986679974042,4.0,True,PROD10562
+563,Verdant Pasta Pack,grocery,Verdant,21.73,12.59,4.8,True,PROD10563
+564,Kensho Sparkling Water Pack,grocery,Kensho,25.0,12.04,3.7,True,PROD10564
+565,Northline Protein Bar Case,grocery,Northline,13.55,7.46,4.4,True,PROD10565
+566,Cedar Grove Granola,grocery,Cedar Grove,25.0,13.76,4.1,True,PROD10566
+567,Verdant Trail Mix,grocery,Verdant,20.15,9.32,4.6,True,PROD10567
+568,Northline Trail Mix,grocery,Northline,10.62,6.4,3.8,True,PROD10568
+569,Verdant Protein Bar Case,grocery,Verdant,24.72,15.77,4.5,True,PROD10569
+570,Verdant Granola,grocery,Verdant,12.89,8.08,3.9,True,PROD10570
+571,Nimbus Trail Mix,grocery,Nimbus,11.97,6.02,4.2,True,PROD10571
+572,Trueform Honey Jar,grocery,Trueform,25.0,13.32,4.9,True,PROD10572
+573,Halcyon Spice Set,grocery,Halcyon,13.8,8.06,4.3,True,PROD10573
+574,Verdant Sparkling Water Pack,grocery,Verdant,25.0,15.74,4.6,True,PROD10574
+575,Aurex Granola,grocery,Aurex,8.48,4.47,3.4,True,PROD10575
+576,Verdant Pasta Pack,grocery,Verdant,15.7,9.6,4.6,False,PROD10576
+577,Verdant Protein Bar Case,grocery,Verdant,20.13,12.92,4.1,True,PROD10577
+578,Cedar Grove Organic Coffee Beans,grocery,Cedar Grove,25.0,14.88,4.5,True,PROD10578
+579,Halcyon Green Tea Box,grocery,Halcyon,20.48,11.25,4.0,True,PROD10579
+580,Cedar Grove Spice Set,grocery,Cedar Grove,19.26,8.81,4.1,True,PROD10580
+581,Bluepeak Granola,grocery,Bluepeak,25.0,15.05,3.7,False,PROD10581
+582,Bluepeak Granola,grocery,Bluepeak,22.04,11.65,4.2,True,PROD10582
+583,Northline Trail Mix,grocery,Northline,25.0,15.87,4.5,False,PROD10583
+584,Trueform Protein Bar Case,grocery,Trueform,18.83,8.96,4.5,True,PROD10584
+585,Kensho Olive Oil,grocery,Kensho,25.0,15.97,4.2,True,PROD10585
+586,Verdant Protein Bar Case,grocery,Verdant,25.0,14.01,3.8,True,PROD10586
+587,Cedar Grove Green Tea Box,grocery,Cedar Grove,25.0,14.84,4.3,False,PROD10587
+588,Aurex Honey Jar,grocery,Aurex,12.17,7.86,3.6,True,PROD10588
+589,Trueform Spice Set,grocery,Trueform,17.09,11.15,4.3,True,PROD10589
+590,Bluepeak Olive Oil,grocery,Bluepeak,7.57,4.94,5.0,True,PROD10590
+591,Aurex Protein Bar Case,grocery,Aurex,25.0,12.21,4.5,True,PROD10591
+592,Northline Protein Bar Case,grocery,Northline,25.0,11.67,4.0,True,PROD10592
+593,Halcyon Olive Oil,grocery,Halcyon,7.72,5.1,4.0,True,PROD10593
+594,Halcyon Honey Jar,grocery,Halcyon,25.0,11.55,4.2,True,PROD10594
+595,Cedar Grove Protein Bar Case,grocery,Cedar Grove,13.73,6.75,4.0,True,PROD10595
+596,Verdant Protein Bar Case,grocery,Verdant,25.0,12.45,3.6,False,PROD10596
+597,Halcyon Honey Jar,grocery,Halcyon,25.0,16.01,4.4,True,PROD10597
+598,Aurex Trail Mix,grocery,Aurex,25.0,11.39,3.4,True,PROD10598
+599,Marlow & Co Pasta Pack,grocery,Marlow & Co,25.0,16.21,4.0,True,PROD10599
+600,Aurex Olive Oil,grocery,Aurex,25.0,12.32,4.1,True,PROD10600
