@@ -1,4 +1,4 @@
-order_item_id,order_id_y,product_id_y,quantity,unit_price_y,line_total
+order_item_id,order_id,product_id,quantity,unit_price,line_total
 1,1,130,1,17.77,17.77
 2,1,124,1,44.32,44.32
 3,1,148,1,18.17,18.17
