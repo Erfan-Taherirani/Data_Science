@@ -1,90 +1,64 @@
 table fact_orders
-	lineageTag: 6de8f105-6ea0-43f5-a97c-53bac9ce73e1
+	lineageTag: dc0354d1-e2db-4c39-8034-c44819b0967e
 
-	column order_key
+	column order_id
 		dataType: int64
 		formatString: 0
-		lineageTag: f8be58b2-e41a-4930-9e74-9b2ba0ef6e3c
+		lineageTag: 79d55515-f435-4e0b-9167-a58f4322f280
 		summarizeBy: none
-		sourceColumn: order_key
+		sourceColumn: order_id
 
 		annotation SummarizationSetBy = User
 
-	column customer_key
+	column customer_id
 		dataType: int64
 		formatString: 0
-		lineageTag: 9e86a8bf-8c53-4951-8948-b423033bdc05
+		lineageTag: 2eb6242b-00fc-4236-a66c-4823a8da6528
 		summarizeBy: none
-		sourceColumn: customer_key
+		sourceColumn: customer_id
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
-	column date_key
+	column status_id
 		dataType: int64
 		formatString: 0
-		lineageTag: 1cd01b38-f589-48db-b0a1-e888a81a1ca2
+		lineageTag: 0be179f9-5eb1-4483-aa3c-c792d2761daa
 		summarizeBy: none
-		sourceColumn: date_key
+		sourceColumn: status_id
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
-	column geo_key
+	column method_id
 		dataType: int64
 		formatString: 0
-		lineageTag: 6d165093-5f2b-43b4-ba5d-c8d76f4c7c7b
+		lineageTag: 76fe58fa-b112-44b9-a7a3-2248d20ebe4f
 		summarizeBy: none
-		sourceColumn: geo_key
+		sourceColumn: method_id
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
-	column channel_key
+	column channel_id
 		dataType: int64
 		formatString: 0
-		lineageTag: ac4535a7-21fb-4249-b750-0ac21191c25c
+		lineageTag: a1697299-b50d-40e9-ba61-75fa722ab6f3
 		summarizeBy: none
-		sourceColumn: channel_key
+		sourceColumn: channel_id
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
-	column payment_key
+	column campaign_id
 		dataType: int64
 		formatString: 0
-		lineageTag: d8a76f96-d3bb-44d5-ba96-690d04ba31aa
+		lineageTag: 181cf4ef-b538-439c-8b46-2a0431f6333a
 		summarizeBy: none
-		sourceColumn: payment_key
-
-		annotation SummarizationSetBy = User
-
-	column discount_rate_level_key
-		dataType: int64
-		formatString: 0
-		lineageTag: ca2bca0e-1fad-4dcd-a749-9054a6f414fd
-		summarizeBy: none
-		sourceColumn: discount_rate_level_key
-
-		annotation SummarizationSetBy = User
-
-	column flag_key
-		dataType: int64
-		formatString: 0
-		lineageTag: ab50a1b0-9ce5-4c06-91e1-49569eb99cb5
-		summarizeBy: none
-		sourceColumn: flag_key
-
-		annotation SummarizationSetBy = User
-
-	column campaign_key
-		dataType: string
-		lineageTag: 66dbaed3-3cbd-4b4c-b2b9-ac3280e0bae7
-		summarizeBy: none
-		sourceColumn: campaign_key
+		sourceColumn: campaign_id
 
 		annotation SummarizationSetBy = Automatic
 
 	column total_items
 		dataType: int64
 		formatString: 0
-		lineageTag: 71f0690c-4826-407b-8818-6243f8ebf5eb
+		lineageTag: 7c95390b-641b-4585-a87c-11e8d00975cd
 		summarizeBy: sum
 		sourceColumn: total_items
 
@@ -93,15 +67,25 @@ table fact_orders
 	column unique_products
 		dataType: int64
 		formatString: 0
-		lineageTag: c4ead5a7-7b52-4e6f-8c8b-6997f02c98e5
+		lineageTag: b5a2d772-08d5-41dd-bcb5-bb585ef86313
 		summarizeBy: sum
 		sourceColumn: unique_products
 
 		annotation SummarizationSetBy = Automatic
 
+	column total_order_value
+		dataType: double
+		lineageTag: cf652461-318d-47f0-ae4d-bd0a733d5303
+		summarizeBy: sum
+		sourceColumn: total_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column subtotal
 		dataType: double
-		lineageTag: 7fc65e4e-0d03-4c58-a5e0-ee6450e43896
+		lineageTag: 66ef6e1b-1fe1-450f-9d91-ccb8bf91aee3
 		summarizeBy: sum
 		sourceColumn: subtotal
 
@@ -111,7 +95,7 @@ table fact_orders
 
 	column discount_amount
 		dataType: double
-		lineageTag: b9325775-5713-42b2-855c-35b05c5c3d2e
+		lineageTag: 1ea6efc8-0bbb-4810-8662-8a48199bc8bd
 		summarizeBy: sum
 		sourceColumn: discount_amount
 
@@ -119,19 +103,9 @@ table fact_orders
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column discount_rate
-		dataType: double
-		lineageTag: 5922401a-477c-47ff-9a32-d6907d9a541b
-		summarizeBy: sum
-		sourceColumn: discount_rate
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column shipping_cost
 		dataType: double
-		lineageTag: 0360f40d-9adf-4214-aebf-8d7cf97f7379
+		lineageTag: fd786508-2f4b-4bbb-9ba7-a20289eeee99
 		summarizeBy: sum
 		sourceColumn: shipping_cost
 
@@ -141,7 +115,7 @@ table fact_orders
 
 	column tax_amount
 		dataType: double
-		lineageTag: 3b9cd2d5-0c6d-46a9-9cb1-d85548e6e2d5
+		lineageTag: f1dcb55b-58e2-45b5-a09d-9d0fcca488da
 		summarizeBy: sum
 		sourceColumn: tax_amount
 
@@ -149,11 +123,31 @@ table fact_orders
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column revenue
+	column products_price
 		dataType: double
-		lineageTag: 4bf456d2-d939-461e-af2a-07c43f0f731c
+		lineageTag: 72d8af59-9ece-4c17-874e-131c23c6227e
 		summarizeBy: sum
-		sourceColumn: revenue
+		sourceColumn: products_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column products_cost
+		dataType: double
+		lineageTag: 3f619d43-072d-46a5-a1a3-c46c6c55d5db
+		summarizeBy: sum
+		sourceColumn: products_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit_from_products
+		dataType: double
+		lineageTag: b19473b2-35fb-44c7-bbe5-752d5be4898b
+		summarizeBy: sum
+		sourceColumn: profit_from_products
 
 		annotation SummarizationSetBy = Automatic
 
@@ -161,7 +155,7 @@ table fact_orders
 
 	column profit
 		dataType: double
-		lineageTag: 916e7e81-051a-44ff-ab7d-9d15b99a6d6c
+		lineageTag: 77b5ca2a-bb19-4cb6-88f5-f5927024e437
 		summarizeBy: sum
 		sourceColumn: profit
 
@@ -169,81 +163,82 @@ table fact_orders
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column profit_margin
-		dataType: double
-		lineageTag: 8af0ce8c-df4d-4759-83b6-cd0e8349d1c4
-		summarizeBy: sum
-		sourceColumn: profit_margin
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column days_to_ship
-		dataType: string
-		lineageTag: 30d9124e-5c29-4edf-87c4-06800e66040f
-		summarizeBy: none
-		sourceColumn: days_to_ship
-
-		annotation SummarizationSetBy = Automatic
-
-	column days_to_deliver
-		dataType: string
-		lineageTag: 6dd7d8dd-b6bc-4f7a-8435-0fa82b122fca
-		summarizeBy: none
-		sourceColumn: days_to_deliver
-
-		annotation SummarizationSetBy = Automatic
-
-	column ship_to_delivery_days
-		dataType: string
-		lineageTag: d798035b-942e-43e9-acc6-633edbc9d032
-		summarizeBy: none
-		sourceColumn: ship_to_delivery_days
-
-		annotation SummarizationSetBy = Automatic
-
 	column order_date
 		dataType: dateTime
-		formatString: Long Date
-		lineageTag: 7683cd92-fa6f-4a55-bcfb-b1b18d42925c
+		formatString: mm/dd/yyyy
+		lineageTag: e92b4a1c-79cd-4422-91ba-e5f0a43ec817
 		summarizeBy: none
 		sourceColumn: order_date
 
 		variation Variation
 			isDefault
-			relationship: 74c3bf41-cd3f-4e75-86a0-4bc2dd53bcdf
-			defaultHierarchy: LocalDateTable_1a63d2bd-e358-48e5-b41d-598d1ae6cb36.'Date Hierarchy'
+			relationship: 1ef7b1ce-b317-4192-87b0-73ffe9f76c2d
+			defaultHierarchy: LocalDateTable_83580099-3145-4898-8cb3-53f27af3b9a6.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
 
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
 	column ship_date
-		dataType: string
-		lineageTag: d3881ae2-96e2-4d77-a046-c0a3dc156ede
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: d7821311-1cad-44a5-a6bb-cbdec208c294
 		summarizeBy: none
 		sourceColumn: ship_date
 
+		variation Variation
+			isDefault
+			relationship: 57c15221-e29a-45e9-93da-0c8b2fa85748
+			defaultHierarchy: LocalDateTable_51b961ac-f240-4668-afa6-43f298f70fe3.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
 	column delivery_date
-		dataType: string
-		lineageTag: 4816f369-351e-405c-9deb-7ed4c5f083f6
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 014fe492-35e1-42da-b3b6-f22d1a9f7b31
 		summarizeBy: none
 		sourceColumn: delivery_date
 
+		variation Variation
+			isDefault
+			relationship: 080dfa14-6a8b-4a7b-b365-917dee165fe8
+			defaultHierarchy: LocalDateTable_b18afc90-035c-4d1a-8eec-2f39fab380dd.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	partition fact_orders = m
 		mode: import
+		queryGroup: prod
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\Data Career\Repos\Data_Science\E-Commerce_Orders_Analysis\data\processed\fact_orders.csv"),[Delimiter=",", Columns=25, Encoding=1252, QuoteStyle=QuoteStyle.None]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_key", Int64.Type}, {"customer_key", Int64.Type}, {"date_key", Int64.Type}, {"geo_key", Int64.Type}, {"channel_key", Int64.Type}, {"payment_key", Int64.Type}, {"discount_rate_level_key", Int64.Type}, {"flag_key", Int64.Type}, {"campaign_key", type text}, {"total_items", Int64.Type}, {"unique_products", Int64.Type}, {"subtotal", type number}, {"discount_amount", type number}, {"discount_rate", type number}, {"shipping_cost", type number}, {"tax_amount", type number}, {"revenue", type number}, {"profit", type number}, {"profit_margin", type number}, {"days_to_ship", type text}, {"days_to_deliver", type text}, {"ship_to_delivery_days", type text}, {"order_date", type date}, {"ship_date", type text}, {"delivery_date", type text}})
+				    Source = orders,
+				    #"Merged Queries" = Table.NestedJoin(Source, {"order_status", "delivery_status", "payment_status"}, dim_orders_status_details, {"order_status", "delivery_status", "payment_status"}, "dim_orders_status_details", JoinKind.LeftOuter),
+				    #"Expanded dim_orders_status_details" = Table.ExpandTableColumn(#"Merged Queries", "dim_orders_status_details", {"status_id"}, {"dim_orders_status_details.status_id"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded dim_orders_status_details", {"shipping_method", "payment_method"}, dim_orders_method_details, {"shipping_method", "payment_method"}, "dim_orders_method_details", JoinKind.LeftOuter),
+				    #"Expanded dim_orders_method_details" = Table.ExpandTableColumn(#"Merged Queries1", "dim_orders_method_details", {"method_id"}, {"dim_orders_method_details.method_id"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded dim_orders_method_details", {"sales_channel", "customer_acquisition_channel"}, dim_orders_sales_channel_details, {"sales_channel", "customer_acquisition_channel"}, "dim_orders_sales_channel_details", JoinKind.LeftOuter),
+				    #"Expanded dim_orders_sales_channel_details" = Table.ExpandTableColumn(#"Merged Queries2", "dim_orders_sales_channel_details", {"channel_id"}, {"dim_orders_sales_channel_details.channel_id"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Expanded dim_orders_sales_channel_details","","no_campaign",Replacer.ReplaceValue,{"campaign"}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Replaced Value", {"campaign"}, dim_campaign, {"campaign"}, "dim_campaign", JoinKind.LeftOuter),
+				    #"Expanded dim_campaign" = Table.ExpandTableColumn(#"Merged Queries3", "dim_campaign", {"campaign_id"}, {"dim_campaign.campaign_id"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded dim_campaign",{"shipping_method", "order_status", "delivery_status", "payment_method", "payment_status", "sales_channel", "customer_acquisition_channel", "campaign"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Columns",{"order_id", "customer_id", "dim_orders_status_details.status_id", "dim_orders_method_details.method_id", "dim_orders_sales_channel_details.channel_id", "dim_campaign.campaign_id", "total_items", "unique_products", "total_order_value", "subtotal", "discount_amount", "shipping_cost", "tax_amount", "products_price", "products_cost", "profit_from_products", "profit", "order_date", "ship_date", "delivery_date"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"dim_orders_status_details.status_id", "status_id"}, {"dim_orders_method_details.method_id", "method_id"}, {"dim_orders_sales_channel_details.channel_id", "channel_id"}, {"dim_campaign.campaign_id", "campaign_id"}})
 				in
-				    #"Changed Type"
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
 

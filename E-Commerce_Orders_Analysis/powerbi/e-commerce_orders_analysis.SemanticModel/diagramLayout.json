@@ -10,136 +10,124 @@
       "nodes": [
         {
           "location": {
-            "x": 708.894573061164,
-            "y": 246.6333007668066
+            "x": 0.67333984663865465,
+            "y": 511.64741634752284
           },
-          "nodeIndex": "fact_orders",
-          "nodeLineageTag": "6de8f105-6ea0-43f5-a97c-53bac9ce73e1",
+          "nodeIndex": "dim_campaign",
+          "nodeLineageTag": "6519ff88-3d8d-4886-a723-56315112ef41",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "dim_customers",
+          "nodeLineageTag": "c053291b-d3f5-4610-af72-1323b1489600",
           "size": {
             "height": 300,
             "width": 234
           },
-          "zIndex": 8
+          "zIndex": 0
         },
         {
           "location": {
-            "x": 699.75327843547382,
-            "y": 0
+            "x": 633.9949329911567,
+            "y": 578.619819454225
           },
-          "nodeIndex": "dim_campaign",
-          "nodeLineageTag": "58e1c1d9-5dec-4b59-97a4-3b432f4d7af7",
-          "size": {
-            "height": 128,
-            "width": 234
-          },
-          "zIndex": 9
-        },
-        {
-          "location": {
-            "x": 264.99337334363776,
-            "y": 250.16664340486187
-          },
-          "nodeIndex": "dim_channel",
-          "nodeLineageTag": "c1b7ca26-9548-49ad-b261-82b1cddb9df7",
+          "nodeIndex": "dim_orders_method_details",
+          "nodeLineageTag": "b3018928-1e55-4ec1-a20a-b6be5cd17b9b",
           "size": {
             "height": 152,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 0
         },
         {
           "location": {
-            "x": 288.26674110444213,
-            "y": 501.711941938535
+            "x": 248.8398042567938,
+            "y": 654.74330259345288
           },
-          "nodeIndex": "dim_customers",
-          "nodeLineageTag": "2542f96b-4cd5-4d08-b161-24c8e9a11373",
+          "nodeIndex": "dim_orders_sales_channel_details",
+          "nodeLineageTag": "457f12cc-c7f0-4a19-afe4-4f6ed3439be2",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 601.17003847407909,
+            "y": 75.287609754110576
+          },
+          "nodeIndex": "dim_orders_status_details",
+          "nodeLineageTag": "79674efa-363a-4d1b-8e11-c3df2fde369d",
           "size": {
             "height": 176,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 0
         },
         {
           "location": {
-            "x": 1148.6839983251498,
-            "y": 463.67060544159636
+            "x": 1545.8722209174473,
+            "y": 0
           },
-          "nodeIndex": "dim_dates",
-          "nodeLineageTag": "6242d4e2-f294-4ce9-ade9-8a3dcfc4d3aa",
+          "nodeIndex": "dim_products",
+          "nodeLineageTag": "97f8470a-2b3e-4a3d-bcff-688a28388a3d",
           "size": {
             "height": 296,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 0
         },
         {
           "location": {
-            "x": 637.82010328241358,
-            "y": 691.16764482249459
+            "x": 1192.8148967027412,
+            "y": 281.59245358784995
           },
-          "nodeIndex": "dim_discount_rate_level",
-          "nodeLineageTag": "e8e191a8-8a95-4916-8a4c-146716fea4f9",
+          "nodeIndex": "fact_order_items",
+          "nodeLineageTag": "f3c8b0c9-f2be-4ba1-8a0a-fe4cc64edcaf",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 344.82311786451919,
+            "y": 283.3052859803804
+          },
+          "nodeIndex": "fact_orders",
+          "nodeLineageTag": "dc0354d1-e2db-4c39-8034-c44819b0967e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 848.97635043917614,
+            "y": 328.09698611881527
+          },
+          "nodeIndex": "factless_fact_orders",
+          "nodeLineageTag": "466886af-50dc-4da7-9553-aacefeb091b5",
           "size": {
             "height": 128,
-            "width": 234
-          },
-          "zIndex": 4
-        },
-        {
-          "location": {
-            "x": 1076.8467494786919,
-            "y": 34.538671877310946
-          },
-          "nodeIndex": "dim_flag",
-          "nodeLineageTag": "74fc4af1-5ef8-4dc4-a12b-e18bee847315",
-          "size": {
-            "height": 152,
-            "width": 234
-          },
-          "zIndex": 5
-        },
-        {
-          "location": {
-            "x": 288.344224429893,
-            "y": 14.09333147238894
-          },
-          "nodeIndex": "dim_geo",
-          "nodeLineageTag": "d63707bd-6038-4c1f-a7a2-64f9d34a45a7",
-          "size": {
-            "height": 176,
-            "width": 234
-          },
-          "zIndex": 6
-        },
-        {
-          "location": {
-            "x": 1130.4401614888543,
-            "y": 212.96025691964186
-          },
-          "nodeIndex": "dim_payment",
-          "nodeLineageTag": "76f44782-7706-49d7-981f-4e8ae1f50fc4",
-          "size": {
-            "height": 152,
-            "width": 234
-          },
-          "zIndex": 7
-        },
-        {
-          "location": {
-            "x": 1167.690624981512,
-            "y": 309.5838224112473
-          },
-          "nodeIndex": "measures_table",
-          "size": {
-            "height": 200,
             "width": 234
           },
           "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 70.955543900968863,
+      "zoomValue": 70.95554390096882,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

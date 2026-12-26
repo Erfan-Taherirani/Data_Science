@@ -1,0 +1,98 @@
+table dim_products
+	lineageTag: 97f8470a-2b3e-4a3d-bcff-688a28388a3d
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1826ea62-8b93-4040-80f3-fa72518d32e3
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 3fe0c3c6-8490-4cb9-8919-a49239f16945
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 93d911bc-adef-4bfc-b4e0-144574f3fd3d
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 82547a0d-ee56-40bb-a639-3ebc9cb11057
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: ac26321d-693a-42f9-a156-66ee321b5c9d
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_cost
+		dataType: double
+		lineageTag: a80d379f-78f5-4827-8b3c-7f15a0040516
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit_from_products
+		dataType: double
+		lineageTag: 81666372-2916-4c20-bdf3-01aeba04a237
+		summarizeBy: none
+		sourceColumn: profit_from_products
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_rating
+		dataType: double
+		lineageTag: 3e593776-6ee0-47f6-bd5d-8a73fcdc4c21
+		summarizeBy: none
+		sourceColumn: avg_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d8494dab-e06e-4dd6-9160-72bd96c3877c
+		summarizeBy: none
+		sourceColumn: active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		queryGroup: prod
+		source =
+				let
+				    Source = products
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

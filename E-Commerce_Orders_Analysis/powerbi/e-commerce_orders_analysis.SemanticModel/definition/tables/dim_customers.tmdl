@@ -1,18 +1,10 @@
 table dim_customers
-	lineageTag: 2542f96b-4cd5-4d08-b161-24c8e9a11373
-
-	column customer_key
-		dataType: int64
-		formatString: 0
-		lineageTag: a9b057b5-3c3c-4829-a068-6982dceb7789
-		summarizeBy: none
-		sourceColumn: customer_key
-
-		annotation SummarizationSetBy = User
+	lineageTag: c053291b-d3f5-4610-af72-1323b1489600
 
 	column customer_id
-		dataType: string
-		lineageTag: d3b94381-8253-48aa-a1ba-3e69612e9548
+		dataType: int64
+		formatString: 0
+		lineageTag: 7253510b-2541-4491-88ee-59b33c369556
 		summarizeBy: none
 		sourceColumn: customer_id
 
@@ -20,29 +12,98 @@ table dim_customers
 
 	column customer_name
 		dataType: string
-		lineageTag: 967c94af-7a1b-4048-977f-e8df1283f4db
+		lineageTag: c6557f04-a6d2-4f94-b78d-3a437f96b2bb
 		summarizeBy: none
 		sourceColumn: customer_name
 
 		annotation SummarizationSetBy = Automatic
 
+	column phone
+		dataType: string
+		lineageTag: 4493e03d-3a7f-4a1b-9301-d1be1e34a323
+		summarizeBy: none
+		sourceColumn: phone
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: d5bba512-7a4b-4a08-b006-a1d566710844
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column domain
+		dataType: string
+		lineageTag: 003f656e-18a4-4cf2-ad72-404ef566b3c0
+		summarizeBy: none
+		sourceColumn: domain
+
+		annotation SummarizationSetBy = Automatic
+
 	column customer_segment
 		dataType: string
-		lineageTag: 3a34d525-c0db-42ba-9ba7-36dbdf3cdcc7
+		lineageTag: 9331cc40-ff4d-4d52-84dd-ac1bb68dc6fe
 		summarizeBy: none
 		sourceColumn: customer_segment
 
 		annotation SummarizationSetBy = Automatic
 
+	column customer_country
+		dataType: string
+		lineageTag: 0399eadb-9407-4125-b069-a34a164b8298
+		summarizeBy: none
+		sourceColumn: customer_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 6745d1f6-9e5d-4005-a1ab-7cb18db78f05
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_region
+		dataType: string
+		lineageTag: 1b1d87a9-c5ab-47bd-87f2-1409be25e9c2
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: d34dea51-c3e3-4b29-887a-91356d14266e
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: b5a58a1f-ae64-4bed-ba47-63f5713dc553
+			defaultHierarchy: LocalDateTable_7cb6fd51-f2ea-4a84-aa46-965a375beca8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
 	partition dim_customers = m
 		mode: import
+		queryGroup: prod
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\Data Career\Repos\Data_Science\E-Commerce_Orders_Analysis\data\processed\dim_customers.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_key", Int64.Type}, {"customer_id", type text}, {"customer_name", type text}, {"customer_segment", type text}})
+				    Source = customers
 				in
-				    #"Changed Type"
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
 

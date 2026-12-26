@@ -1,0 +1,46 @@
+table dim_orders_method_details
+	lineageTag: b3018928-1e55-4ec1-a20a-b6be5cd17b9b
+
+	column method_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 761d68ab-e83b-4e8c-bee8-aed794de05ae
+		summarizeBy: none
+		sourceColumn: method_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_method
+		dataType: string
+		lineageTag: 0cc8ab3b-1601-49e4-8b3f-9bc1b9d45ef5
+		summarizeBy: none
+		sourceColumn: shipping_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: f26b093e-6df2-45c0-ba77-e4b19fcbbe18
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_orders_method_details = m
+		mode: import
+		queryGroup: prod
+		source =
+				let
+				    Source = orders,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"order_id", "customer_id", "order_status", "delivery_status", "payment_status", "sales_channel", "customer_acquisition_channel", "campaign", "total_items", "subtotal", "discount_amount", "shipping_cost", "tax_amount", "products_price", "products_cost", "profit_from_products", "profit", "order_date", "ship_date", "delivery_date", "unique_products", "total_order_value"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "shipping_method", "payment_method"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "method_id"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,73 @@
+table fact_order_items
+	lineageTag: f3c8b0c9-f2be-4ba1-8a0a-fe4cc64edcaf
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c580f5a-2f17-4a3d-b3ec-dd5fc2757303
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d118266-2a4c-441c-902c-f6f54fc7ac14
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fa65a8ff-ab50-4277-a246-8cd346cb90b4
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: da87e221-6c46-431c-afc3-36af5df1342c
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: faef9285-0ae4-4b9c-9208-e01190478948
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_total
+		dataType: double
+		lineageTag: 91fdba99-5c4b-49d6-83c0-56d3817d538e
+		summarizeBy: sum
+		sourceColumn: line_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_order_items = m
+		mode: import
+		queryGroup: prod
+		source =
+				let
+				    Source = order_items,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([order_id] <> 0))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

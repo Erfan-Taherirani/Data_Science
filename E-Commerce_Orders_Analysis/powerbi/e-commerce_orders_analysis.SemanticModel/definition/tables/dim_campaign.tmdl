@@ -1,18 +1,18 @@
 table dim_campaign
-	lineageTag: 58e1c1d9-5dec-4b59-97a4-3b432f4d7af7
+	lineageTag: 6519ff88-3d8d-4886-a723-56315112ef41
 
-	column campaign_key
+	column campaign_id
 		dataType: int64
 		formatString: 0
-		lineageTag: fae72580-fc82-42d9-b824-46b96bc3a559
+		lineageTag: 4c6d5704-2978-4ed9-b468-cec4ba2c1695
 		summarizeBy: none
-		sourceColumn: campaign_key
+		sourceColumn: campaign_id
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	column campaign
 		dataType: string
-		lineageTag: 96466573-e853-495b-9e25-68dc95101634
+		lineageTag: 347ed7a5-f54e-4ce0-98e9-966f688a23dc
 		summarizeBy: none
 		sourceColumn: campaign
 
@@ -20,13 +20,20 @@ table dim_campaign
 
 	partition dim_campaign = m
 		mode: import
+		queryGroup: prod
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\Data Career\Repos\Data_Science\E-Commerce_Orders_Analysis\data\processed\dim_campaign.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"campaign_key", Int64.Type}, {"campaign", type text}})
+				    Source = orders,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"order_id", "customer_id", "shipping_method", "order_status", "delivery_status", "payment_method", "payment_status", "sales_channel", "customer_acquisition_channel", "total_items", "unique_products", "total_order_value", "subtotal", "discount_amount", "shipping_cost", "tax_amount", "products_price", "products_cost", "profit_from_products", "profit", "order_date", "ship_date", "delivery_date"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Duplicates","","no_campaign",Replacer.ReplaceValue,{"campaign"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Replaced Value", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "campaign"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "campaign_id"}})
 				in
-				    #"Changed Type"
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
 

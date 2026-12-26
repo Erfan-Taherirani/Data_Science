@@ -7,25 +7,34 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+queryGroup prod
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup stg
+
+	annotation PBI_QueryGroupOrder = 1
+
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["fact_orders","dim_campaign","dim_channel","dim_customers","dim_dates","dim_discount_rate_level","dim_flag","dim_geo","dim_payment"]
+annotation PBI_QueryOrder = ["customers","order_items","orders","products","fact_orders","fact_order_items","factless_fact_orders","dim_orders_status_details","dim_orders_method_details","dim_orders_sales_channel_details","dim_campaign","dim_customers","dim_products"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table fact_orders
-ref table DateTableTemplate_0bda96cb-3ab9-4052-840d-b8f02ca04ad6
-ref table LocalDateTable_1a63d2bd-e358-48e5-b41d-598d1ae6cb36
+ref table DateTableTemplate_eb023911-902b-4f84-a16b-16970aa34a95
+ref table LocalDateTable_83580099-3145-4898-8cb3-53f27af3b9a6
+ref table LocalDateTable_51b961ac-f240-4668-afa6-43f298f70fe3
+ref table LocalDateTable_b18afc90-035c-4d1a-8eec-2f39fab380dd
+ref table fact_order_items
+ref table dim_orders_status_details
+ref table dim_orders_method_details
+ref table dim_orders_sales_channel_details
 ref table dim_campaign
-ref table dim_channel
 ref table dim_customers
-ref table dim_dates
-ref table LocalDateTable_7f2d50f1-2fc0-4370-9bc9-74847695eb59
-ref table dim_discount_rate_level
-ref table dim_flag
-ref table dim_geo
-ref table dim_payment
-ref table measures_table
+ref table LocalDateTable_7cb6fd51-f2ea-4a84-aa46-965a375beca8
+ref table dim_products
+ref table factless_fact_orders
 
 ref cultureInfo en-US
 

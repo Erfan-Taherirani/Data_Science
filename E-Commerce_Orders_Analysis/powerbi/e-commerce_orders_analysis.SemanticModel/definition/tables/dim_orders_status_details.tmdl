@@ -1,0 +1,54 @@
+table dim_orders_status_details
+	lineageTag: 79674efa-363a-4d1b-8e11-c3df2fde369d
+
+	column status_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 439feef1-b003-4f3d-9f78-6af47383aac5
+		summarizeBy: none
+		sourceColumn: status_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: db009cad-a2ed-4594-a2c3-d01cd21dc086
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: b900c5cd-b05f-496c-b7bb-02eff717246a
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: 838875b3-5560-404f-8a09-f84f693cb507
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_orders_status_details = m
+		mode: import
+		queryGroup: prod
+		source =
+				let
+				    Source = orders,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"customer_id", "total_items", "unique_products", "total_order_value", "subtotal", "discount_amount", "shipping_cost", "tax_amount", "products_price", "products_cost", "profit_from_products", "profit", "order_date", "ship_date", "delivery_date", "shipping_method", "payment_method", "sales_channel", "customer_acquisition_channel", "campaign", "order_id"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Index",{"Index", "order_status", "delivery_status", "payment_status"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Index", "status_id"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
