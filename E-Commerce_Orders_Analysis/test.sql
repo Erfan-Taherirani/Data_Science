@@ -1,1 +1,0 @@
-DROP TABLE orders.fact_orders;
