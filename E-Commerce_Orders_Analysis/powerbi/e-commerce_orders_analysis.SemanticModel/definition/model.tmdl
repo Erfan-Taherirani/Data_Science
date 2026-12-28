@@ -17,24 +17,25 @@ queryGroup stg
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["customers","order_items","orders","products","fact_orders","fact_order_items","factless_fact_orders","dim_orders_status_details","dim_orders_method_details","dim_orders_sales_channel_details","dim_campaign","dim_customers","dim_products"]
+annotation PBI_QueryOrder = ["customers","order_items","orders","products","fact_orders","fact_order_items","factless_fact_orders","dim_orders_status_detail","dim_orders_method_details","dim_orders_sales_channel_detail","dim_campaign","dim_customers","dim_products"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table fact_orders
 ref table DateTableTemplate_eb023911-902b-4f84-a16b-16970aa34a95
-ref table LocalDateTable_83580099-3145-4898-8cb3-53f27af3b9a6
 ref table LocalDateTable_51b961ac-f240-4668-afa6-43f298f70fe3
 ref table LocalDateTable_b18afc90-035c-4d1a-8eec-2f39fab380dd
 ref table fact_order_items
-ref table dim_orders_status_details
+ref table dim_orders_status_detail
 ref table dim_orders_method_details
-ref table dim_orders_sales_channel_details
+ref table dim_orders_sales_channel_detail
 ref table dim_campaign
 ref table dim_customers
 ref table LocalDateTable_7cb6fd51-f2ea-4a84-aa46-965a375beca8
 ref table dim_products
 ref table factless_fact_orders
+ref table dim_date
+ref table measure
 
 ref cultureInfo en-US
 

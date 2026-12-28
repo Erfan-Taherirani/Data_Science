@@ -1,4 +1,4 @@
-table dim_orders_status_details
+table dim_orders_status_detail
 	lineageTag: 79674efa-363a-4d1b-8e11-c3df2fde369d
 
 	column status_id
@@ -34,7 +34,26 @@ table dim_orders_status_details
 
 		annotation SummarizationSetBy = Automatic
 
-	partition dim_orders_status_details = m
+	column 'Order Outcome' =
+			
+			SWITCH(
+			    TRUE(),
+			    dim_orders_status_detail[order_status]
+			        IN {"delivered", "shipped"}, "Qualified",
+			    dim_orders_status_detail[order_status]
+			        = "cancelled", "Cancelled",
+			    dim_orders_status_detail[order_status]
+			        = "returned", "Returned",
+			    dim_orders_status_detail[order_status]
+			        = "processing", "Processing",
+			    "Other / Unknown"
+			)
+		lineageTag: 9b2ddeb9-0424-457a-8c7e-ee8c758adb55
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_orders_status_detail = m
 		mode: import
 		queryGroup: prod
 		source =

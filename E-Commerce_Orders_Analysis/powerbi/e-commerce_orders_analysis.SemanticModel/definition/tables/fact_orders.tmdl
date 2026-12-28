@@ -153,27 +153,12 @@ table fact_orders
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column profit
-		dataType: double
-		lineageTag: 77b5ca2a-bb19-4cb6-88f5-f5927024e437
-		summarizeBy: sum
-		sourceColumn: profit
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column order_date
 		dataType: dateTime
 		formatString: mm/dd/yyyy
 		lineageTag: e92b4a1c-79cd-4422-91ba-e5f0a43ec817
 		summarizeBy: none
 		sourceColumn: order_date
-
-		variation Variation
-			isDefault
-			relationship: 1ef7b1ce-b317-4192-87b0-73ffe9f76c2d
-			defaultHierarchy: LocalDateTable_83580099-3145-4898-8cb3-53f27af3b9a6.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -223,20 +208,21 @@ table fact_orders
 		source =
 				let
 				    Source = orders,
-				    #"Merged Queries" = Table.NestedJoin(Source, {"order_status", "delivery_status", "payment_status"}, dim_orders_status_details, {"order_status", "delivery_status", "payment_status"}, "dim_orders_status_details", JoinKind.LeftOuter),
+				    #"Merged Queries" = Table.NestedJoin(Source, {"order_status", "delivery_status", "payment_status"}, dim_orders_status_detail, {"order_status", "delivery_status", "payment_status"}, "dim_orders_status_details", JoinKind.LeftOuter),
 				    #"Expanded dim_orders_status_details" = Table.ExpandTableColumn(#"Merged Queries", "dim_orders_status_details", {"status_id"}, {"dim_orders_status_details.status_id"}),
 				    #"Merged Queries1" = Table.NestedJoin(#"Expanded dim_orders_status_details", {"shipping_method", "payment_method"}, dim_orders_method_details, {"shipping_method", "payment_method"}, "dim_orders_method_details", JoinKind.LeftOuter),
 				    #"Expanded dim_orders_method_details" = Table.ExpandTableColumn(#"Merged Queries1", "dim_orders_method_details", {"method_id"}, {"dim_orders_method_details.method_id"}),
-				    #"Merged Queries2" = Table.NestedJoin(#"Expanded dim_orders_method_details", {"sales_channel", "customer_acquisition_channel"}, dim_orders_sales_channel_details, {"sales_channel", "customer_acquisition_channel"}, "dim_orders_sales_channel_details", JoinKind.LeftOuter),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded dim_orders_method_details", {"sales_channel", "customer_acquisition_channel"}, dim_orders_sales_channel_detail, {"sales_channel", "customer_acquisition_channel"}, "dim_orders_sales_channel_details", JoinKind.LeftOuter),
 				    #"Expanded dim_orders_sales_channel_details" = Table.ExpandTableColumn(#"Merged Queries2", "dim_orders_sales_channel_details", {"channel_id"}, {"dim_orders_sales_channel_details.channel_id"}),
 				    #"Replaced Value" = Table.ReplaceValue(#"Expanded dim_orders_sales_channel_details","","no_campaign",Replacer.ReplaceValue,{"campaign"}),
 				    #"Merged Queries3" = Table.NestedJoin(#"Replaced Value", {"campaign"}, dim_campaign, {"campaign"}, "dim_campaign", JoinKind.LeftOuter),
 				    #"Expanded dim_campaign" = Table.ExpandTableColumn(#"Merged Queries3", "dim_campaign", {"campaign_id"}, {"dim_campaign.campaign_id"}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Expanded dim_campaign",{"shipping_method", "order_status", "delivery_status", "payment_method", "payment_status", "sales_channel", "customer_acquisition_channel", "campaign"}),
 				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Columns",{"order_id", "customer_id", "dim_orders_status_details.status_id", "dim_orders_method_details.method_id", "dim_orders_sales_channel_details.channel_id", "dim_campaign.campaign_id", "total_items", "unique_products", "total_order_value", "subtotal", "discount_amount", "shipping_cost", "tax_amount", "products_price", "products_cost", "profit_from_products", "profit", "order_date", "ship_date", "delivery_date"}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"dim_orders_status_details.status_id", "status_id"}, {"dim_orders_method_details.method_id", "method_id"}, {"dim_orders_sales_channel_details.channel_id", "channel_id"}, {"dim_campaign.campaign_id", "campaign_id"}})
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"dim_orders_status_details.status_id", "status_id"}, {"dim_orders_method_details.method_id", "method_id"}, {"dim_orders_sales_channel_details.channel_id", "channel_id"}, {"dim_campaign.campaign_id", "campaign_id"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns",{"profit"})
 				in
-				    #"Renamed Columns"
+				    #"Removed Columns1"
 
 	annotation PBI_NavigationStepName = Navigation
 

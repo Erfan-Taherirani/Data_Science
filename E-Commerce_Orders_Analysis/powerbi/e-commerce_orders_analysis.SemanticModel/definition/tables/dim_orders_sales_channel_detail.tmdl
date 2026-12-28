@@ -1,4 +1,4 @@
-table dim_orders_sales_channel_details
+table dim_orders_sales_channel_detail
 	lineageTag: 457f12cc-c7f0-4a19-afe4-4f6ed3439be2
 
 	column channel_id
@@ -26,7 +26,7 @@ table dim_orders_sales_channel_details
 
 		annotation SummarizationSetBy = Automatic
 
-	partition dim_orders_sales_channel_details = m
+	partition dim_orders_sales_channel_detail = m
 		mode: import
 		queryGroup: prod
 		source =

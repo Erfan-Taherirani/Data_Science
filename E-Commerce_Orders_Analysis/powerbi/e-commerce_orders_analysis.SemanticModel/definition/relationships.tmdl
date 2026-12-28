@@ -1,8 +1,3 @@
-relationship 1ef7b1ce-b317-4192-87b0-73ffe9f76c2d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: fact_orders.order_date
-	toColumn: LocalDateTable_83580099-3145-4898-8cb3-53f27af3b9a6.Date
-
 relationship 57c15221-e29a-45e9-93da-0c8b2fa85748
 	joinOnDateBehavior: datePartOnly
 	fromColumn: fact_orders.ship_date
@@ -24,7 +19,7 @@ relationship AutoDetected_41ad9328-777a-47c3-a744-cc4ebf2e66d3
 
 relationship AutoDetected_4bf2c136-3fa2-482b-9292-3a7061185924
 	fromColumn: fact_orders.status_id
-	toColumn: dim_orders_status_details.status_id
+	toColumn: dim_orders_status_detail.status_id
 
 relationship AutoDetected_7c9a90ab-f18c-4b4d-b6ff-6261ca47c04d
 	fromColumn: fact_orders.method_id
@@ -32,7 +27,7 @@ relationship AutoDetected_7c9a90ab-f18c-4b4d-b6ff-6261ca47c04d
 
 relationship AutoDetected_a5463e9d-6395-4c80-9d0f-ae0d00a1653b
 	fromColumn: fact_orders.channel_id
-	toColumn: dim_orders_sales_channel_details.channel_id
+	toColumn: dim_orders_sales_channel_detail.channel_id
 
 relationship AutoDetected_d9d58cd0-bf72-47fb-9587-12a8905395c6
 	fromColumn: fact_orders.campaign_id
@@ -52,4 +47,8 @@ relationship da8c0dcc-1f04-6790-e948-4f6055265510
 	crossFilteringBehavior: bothDirections
 	fromColumn: factless_fact_orders.order_id
 	toColumn: fact_orders.order_id
+
+relationship 4b8d83cd-7c08-0704-85c1-c75130303b30
+	fromColumn: fact_orders.order_date
+	toColumn: dim_date.Date
 

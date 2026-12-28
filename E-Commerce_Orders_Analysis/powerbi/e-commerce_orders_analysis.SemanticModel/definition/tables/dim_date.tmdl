@@ -1,0 +1,100 @@
+table dim_date
+	lineageTag: 5153a142-2775-45f8-a5c0-60b98784c642
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 9b1fc129-241e-4a2d-9f59-98d127ebc13e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 126238fd-b410-4b5e-b307-919b4ebb0105
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		lineageTag: d10b1e10-bfe1-4496-8bfb-765ac89bfb71
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		formatString: General Date
+		lineageTag: 2c13b44c-2585-4831-adc2-a0b1372534a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Start]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: 0b8339a0-4bc0-454f-9250-cacb33d7e06e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Sort'
+		formatString: 0
+		lineageTag: 5b37ec4c-2af1-4ef9-ad76-269c505b2802
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Sort]
+
+		annotation SummarizationSetBy = User
+
+	column 'In Coverage'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 08dab358-b8ae-47e7-a6f3-7c0f70ce60dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [In Coverage]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Complete Month'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e981ade9-56e6-456b-bf30-07d13e192ab3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Complete Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = calculated
+		mode: import
+		source =
+				
+				VAR DataStart = DATE(2024, 1, 1)
+				VAR DataEnd = DATE(2026, 8, 30)
+				RETURN
+				    ADDCOLUMNS(
+				        CALENDAR(
+				            DATE(YEAR(DataStart), 1, 1),
+				            DATE(YEAR(DataEnd), 12, 31)
+				        ),
+				        "Year", YEAR([Date]),
+				        "Quarter", "Q" & QUARTER([Date]),
+				        "Month Start", DATE(YEAR([Date]), MONTH([Date]), 1),
+				        "Year Month", FORMAT([Date], "MMM yyyy"),
+				        "Year Month Sort", YEAR([Date]) * 100 + MONTH([Date]),
+				        "In Coverage", [Date] >= DataStart && [Date] <= DataEnd,
+				        "Complete Month",
+				            DATE(YEAR([Date]), MONTH([Date]), 1) >= DataStart
+				                && EOMONTH([Date], 0) <= DataEnd
+				    )
+
+	annotation PBI_Id = 2079eb5c8936488caceb4a8ab1110985
+

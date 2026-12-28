@@ -1,0 +1,141 @@
+table measure
+	lineageTag: f3ee9462-4aba-4877-a487-28872b11ef63
+
+	measure 'Total Orders' = COALESCE(COUNTROWS(fact_orders), 0)
+		formatString: 0
+		displayFolder: Order-related KPIs
+		lineageTag: 860a9761-9b00-46e2-b30f-4ffb1505f2f3
+
+	measure 'Qualified Orders' =
+			CALCULATE(
+			    [Total Orders],
+			    KEEPFILTERS(
+			        dim_orders_status_detail[order_status]
+			            IN {"delivered", "shipped"}
+			    )
+			)
+		formatString: 0
+		displayFolder: Order-related KPIs
+		lineageTag: b8bde539-9f27-4474-97b3-0437fb378311
+
+	measure 'Qualification Rate' = DIVIDE([Qualified Orders], [Total Orders])
+		displayFolder: Order-related KPIs
+		lineageTag: 83db3037-c35f-4dc5-859c-974a5ad82b42
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Revenue' =
+			CALCULATE(
+			    SUM(fact_orders[subtotal])
+			        - SUM(fact_orders[discount_amount]),
+			    KEEPFILTERS(
+			        dim_orders_status_detail[order_status]
+			            IN {"delivered", "shipped"}
+			    )
+			)
+		displayFolder: Revenue-related KPIs
+		lineageTag: 03000436-9de1-453c-ab9d-a767ba6baefe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AOV = DIVIDE([Net Revenue], [Qualified Orders])
+		displayFolder: Revenue-related KPIs
+		lineageTag: aab5849c-1f9a-47c0-ae0f-6aa19df9a8e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure COGS =
+			CALCULATE(
+			    SUM(fact_orders[products_cost]),
+			    KEEPFILTERS(
+			        dim_orders_status_detail[order_status]
+			            IN {"delivered", "shipped"}
+			    )
+			)
+		displayFolder: Profit-related measures
+		lineageTag: d9265746-4dbc-4f25-bbe8-ca34c5499442
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit' = [Net Revenue] - [COGS]
+		displayFolder: Profit-related measures
+		lineageTag: 3d413b97-36d8-426f-a6ad-88545ac219fe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Modeled Gross OpEx' = [Net Revenue] * 0.435
+		displayFolder: Profit-related measures
+		lineageTag: 26b0482a-742e-425d-af58-cd4efb53ade6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Shipping Recovery' =
+			CALCULATE(
+			    SUM(fact_orders[shipping_cost]),
+			    KEEPFILTERS(
+			        dim_orders_status_detail[order_status]
+			            IN {"delivered", "shipped"}
+			    )
+			)
+		displayFolder: Profit-related measures
+		lineageTag: 4b8ff089-2e8d-4f8d-b891-dd2678d9651b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Operating Profit' =
+			[Gross Profit]
+			    - [Modeled Gross OpEx]
+			    + [Shipping Recovery]
+		displayFolder: Profit-related measures
+		lineageTag: 89876299-3c0d-4d61-a7b8-ef0fed54fcff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Income Tax' = MAX(0, [Estimated Operating Profit]) * 0.21
+		displayFolder: Profit-related measures
+		lineageTag: 017b5568-9efe-4671-9989-40b4090e8482
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Net Profit' = [Estimated Operating Profit] - [Estimated Income Tax]
+		displayFolder: Profit-related measures
+		lineageTag: db560481-7c54-4bb5-9619-f8029e4f60f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Net Profit Margin' = DIVIDE([Estimated Net Profit], [Net Revenue])
+		displayFolder: Profit-related measures
+		lineageTag: deef7fb9-8dee-4d30-93fe-3bcd834a805e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Outcome Share' =
+			
+			DIVIDE(
+			    [Total Orders],
+			    CALCULATE(
+			        [Total Orders],
+			        REMOVEFILTERS(dim_orders_status_detail)
+			    )
+			)
+		lineageTag: 0875c343-0d47-4a0a-acd6-d45a9a503b62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: dd5e2bf4-2846-4697-9a1f-e4f67c125a21
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = e7dae973a5674de19b5e7573bf3cce0b
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
