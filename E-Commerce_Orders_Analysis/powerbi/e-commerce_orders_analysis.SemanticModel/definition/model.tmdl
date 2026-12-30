@@ -36,6 +36,7 @@ ref table dim_products
 ref table factless_fact_orders
 ref table dim_date
 ref table measure
+ref table 'Profit Bridge Steps'
 
 ref cultureInfo en-US
 

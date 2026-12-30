@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "37421a67766b150cb3d5",
+      "displayName": "Financial Trend Navigation",
+      "children": [
+        "769cf2d2894141da203c",
+        "a35ad6e8b287ccd6e5b0"
+      ]
+    },
+    {
+      "name": "d7e4e3cb7d76d35d6a71"
+    }
+  ]
+}

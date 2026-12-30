@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "155474a043ead2a4b055",
+  "displayName": "Monthly Financial Tooltip",
+  "displayOption": "FitToPage",
+  "height": 300,
+  "width": 400,
+  "type": "Tooltip"
+}

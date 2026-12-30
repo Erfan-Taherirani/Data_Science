@@ -3,7 +3,7 @@ table measure
 
 	measure 'Total Orders' = COALESCE(COUNTROWS(fact_orders), 0)
 		formatString: 0
-		displayFolder: Order-related KPIs
+		displayFolder: Order and demand
 		lineageTag: 860a9761-9b00-46e2-b30f-4ffb1505f2f3
 
 	measure 'Qualified Orders' =
@@ -15,96 +15,73 @@ table measure
 			    )
 			)
 		formatString: 0
-		displayFolder: Order-related KPIs
+		displayFolder: Order and demand
 		lineageTag: b8bde539-9f27-4474-97b3-0437fb378311
 
 	measure 'Qualification Rate' = DIVIDE([Qualified Orders], [Total Orders])
-		displayFolder: Order-related KPIs
+		displayFolder: Order and demand
 		lineageTag: 83db3037-c35f-4dc5-859c-974a5ad82b42
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Net Revenue' =
-			CALCULATE(
-			    SUM(fact_orders[subtotal])
-			        - SUM(fact_orders[discount_amount]),
-			    KEEPFILTERS(
-			        dim_orders_status_detail[order_status]
-			            IN {"delivered", "shipped"}
-			    )
-			)
-		displayFolder: Revenue-related KPIs
-		lineageTag: 03000436-9de1-453c-ab9d-a767ba6baefe
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure AOV = DIVIDE([Net Revenue], [Qualified Orders])
-		displayFolder: Revenue-related KPIs
+		displayFolder: Merchandise revenue
 		lineageTag: aab5849c-1f9a-47c0-ae0f-6aa19df9a8e8
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure COGS =
 			CALCULATE(
-			    SUM(fact_orders[products_cost]),
-			    KEEPFILTERS(
-			        dim_orders_status_detail[order_status]
-			            IN {"delivered", "shipped"}
-			    )
+			    COALESCE(SUM(fact_orders[products_cost]), 0),
+			    KEEPFILTERS(dim_orders_status_detail[Order Outcome] = "Qualified")
 			)
-		displayFolder: Profit-related measures
+		displayFolder: Estimated profitability
 		lineageTag: d9265746-4dbc-4f25-bbe8-ca34c5499442
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Gross Profit' = [Net Revenue] - [COGS]
-		displayFolder: Profit-related measures
+		displayFolder: Estimated profitability
 		lineageTag: 3d413b97-36d8-426f-a6ad-88545ac219fe
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Modeled Gross OpEx' = [Net Revenue] * 0.435
-		displayFolder: Profit-related measures
+	measure 'Modeled Gross OpEx' = [Net Revenue] * [Modeled OpEx Rate]
+		displayFolder: Estimated profitability
 		lineageTag: 26b0482a-742e-425d-af58-cd4efb53ade6
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Shipping Recovery' =
 			CALCULATE(
-			    SUM(fact_orders[shipping_cost]),
-			    KEEPFILTERS(
-			        dim_orders_status_detail[order_status]
-			            IN {"delivered", "shipped"}
-			    )
+			    COALESCE(SUM(fact_orders[shipping_cost]), 0),
+			    KEEPFILTERS(dim_orders_status_detail[Order Outcome] = "Qualified")
 			)
-		displayFolder: Profit-related measures
+		displayFolder: Estimated profitability
 		lineageTag: 4b8ff089-2e8d-4f8d-b891-dd2678d9651b
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Estimated Operating Profit' =
-			[Gross Profit]
-			    - [Modeled Gross OpEx]
-			    + [Shipping Recovery]
-		displayFolder: Profit-related measures
+	measure 'Estimated Operating Profit' = [Gross Profit] - [Net Modeled OpEx]
+		displayFolder: Estimated profitability
 		lineageTag: 89876299-3c0d-4d61-a7b8-ef0fed54fcff
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Estimated Income Tax' = MAX(0, [Estimated Operating Profit]) * 0.21
-		displayFolder: Profit-related measures
+	measure 'Estimated Income Tax' = MAX(0, [Estimated Operating Profit]) * [Modeled Income Tax Rate]
+		displayFolder: Estimated profitability
 		lineageTag: 017b5568-9efe-4671-9989-40b4090e8482
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Estimated Net Profit' = [Estimated Operating Profit] - [Estimated Income Tax]
-		displayFolder: Profit-related measures
+		displayFolder: Estimated profitability
 		lineageTag: db560481-7c54-4bb5-9619-f8029e4f60f0
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Estimated Net Profit Margin' = DIVIDE([Estimated Net Profit], [Net Revenue])
-		displayFolder: Profit-related measures
+		displayFolder: Estimated profitability
 		lineageTag: deef7fb9-8dee-4d30-93fe-3bcd834a805e
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -118,9 +95,390 @@ table measure
 			        REMOVEFILTERS(dim_orders_status_detail)
 			    )
 			)
+		displayFolder: Order and demand
 		lineageTag: 0875c343-0d47-4a0a-acd6-d45a9a503b62
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Subtotal' = COALESCE(SUM(fact_orders[subtotal]), 0)
+		displayFolder: Merchandise revenue
+		lineageTag: 1028a4e5-cf5e-41e1-8a4e-98709b40dbdd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Discounts' = COALESCE(SUM(fact_orders[discount_amount]), 0)
+		displayFolder: Merchandise revenue
+		lineageTag: dc5fc1f5-9921-4435-94ba-31524be4692a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Merchandise Revenue' =
+			CALCULATE(
+			    [Order Subtotal],
+			    KEEPFILTERS(dim_orders_status_detail[Order Outcome] IN {"Qualified", "Cancelled", "Returned"})
+			)
+		displayFolder: Merchandise revenue
+		lineageTag: be100267-a0fc-4728-9100-ad03ca78a2fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qualified Discounts' =
+			CALCULATE(
+			    [Order Discounts],
+			    KEEPFILTERS(dim_orders_status_detail[Order Outcome] = "Qualified")
+			)
+		displayFolder: Merchandise revenue
+		lineageTag: 2931666f-0c5e-41f8-821f-5abcdcf23961
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Returned Merchandise Value' =
+			CALCULATE(
+			    [Order Subtotal],
+			    KEEPFILTERS(dim_orders_status_detail[Order Outcome] = "Returned")
+			)
+		displayFolder: Merchandise revenue
+		lineageTag: dc840e56-9431-4a49-877a-b10951ceca27
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cancelled Merchandise Value' =
+			CALCULATE(
+			    [Order Subtotal],
+			    KEEPFILTERS(dim_orders_status_detail[Order Outcome] = "Cancelled")
+			)
+		displayFolder: Merchandise revenue
+		lineageTag: 52233644-b79d-4b34-b1e5-9b71ef2fc5fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Measure
+		displayFolder: Merchandise revenue
+		lineageTag: 370196ac-9519-4759-b91e-e24357977279
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Net Revenue' =
+			CALCULATE(
+			    [Order Subtotal] - [Order Discounts],
+			    KEEPFILTERS(dim_orders_status_detail[Order Outcome] = "Qualified")
+			)
+		displayFolder: Merchandise revenue
+		lineageTag: a874b51d-4906-4597-8008-152e255f6b6e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit Margin' = DIVIDE([Gross Profit], [Net Revenue])
+		displayFolder: Estimated profitability
+		lineageTag: ea16b3ed-f2f4-4cca-8496-86365858ccae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Modeled OpEx Rate' = 0.435
+		displayFolder: Estimated profitability
+		lineageTag: 262e2bf1-5f0b-422d-b5a9-9f82141ba758
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Modeled OpEx' = [Modeled Gross OpEx] - [Shipping Recovery]
+		displayFolder: Estimated profitability
+		lineageTag: bd0b69ba-44c6-4d45-a8d3-3e305ee8cf2e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Modeled Income Tax Rate' = 0.21
+		displayFolder: Estimated profitability
+		lineageTag: f78f70b7-b35e-4355-abd5-6dfea6111445
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Observed Calendar Days' =
+			COALESCE(
+			    CALCULATE(COUNTROWS(dim_date), KEEPFILTERS(dim_date[In Coverage] = TRUE())),
+			    0
+			)
+		formatString: 0
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 8a5958ca-387c-4efc-a700-9ab61826810e
+
+	measure 'Orders per Calendar Day' = DIVIDE([Total Orders], [Observed Calendar Days])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 6a67e83e-d17c-4f5b-a1aa-19b0f4abd919
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Is Full Month Context' =
+			
+			VAR MonthStart = SELECTEDVALUE(dim_date[Month Start])
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStart),
+			        [Observed Calendar Days] = DAY(EOMONTH(MonthStart, 0)),
+			        FALSE()
+			    )
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 10e9456c-1e94-4925-bc53-a49a538e39b2
+
+	measure 'Profit - Complete Month' = IF([Is Full Month Context], [Estimated Net Profit])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 18b10b51-1d5b-441e-922c-76364f900e62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit - Partial Month' =
+			
+			IF(HASONEVALUE(dim_date[Month Start]) && [Observed Calendar Days] > 0 && NOT [Is Full Month Context], [Estimated Net Profit])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: e81dc096-a71c-493a-9889-7e6130cd3ec3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue - Complete Month' = IF([Is Full Month Context], [Net Revenue])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 1c8a08cf-fee7-4085-a102-43201a006135
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin - Complete Month' = IF([Is Full Month Context], [Estimated Net Profit Margin])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 79e2334e-63d2-4acf-8aa2-fa7777582863
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin - Partial Month' =
+			
+			IF(HASONEVALUE(dim_date[Month Start]) && [Observed Calendar Days] > 0 && NOT [Is Full Month Context], [Estimated Net Profit Margin])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 9ff2b847-4f68-4e66-b582-c5d0b069f603
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orders - Complete Month' = IF([Is Full Month Context], [Total Orders])
+		formatString: 0
+		displayFolder: Trends and partial-period treatment
+		lineageTag: c61e9954-0be6-46d2-8864-39ea04f5f51f
+
+	measure 'Orders - Partial Month' =
+			
+			IF(HASONEVALUE(dim_date[Month Start]) && [Observed Calendar Days] > 0 && NOT [Is Full Month Context], [Total Orders])
+		formatString: 0
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 693d4239-40d1-4b29-89f5-243507f1901d
+
+	measure 'Daily Demand - Complete Month' = IF([Is Full Month Context], [Orders per Calendar Day])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 132d8664-7be7-4af6-86ed-bfcc84b716eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Daily Demand - Partial Month' =
+			
+			IF(HASONEVALUE(dim_date[Month Start]) && [Observed Calendar Days] > 0 && NOT [Is Full Month Context], [Orders per Calendar Day])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: a7c7ec43-2f71-4cac-81f7-d481b05c6239
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Monthly Profit - Complete Months' =
+			
+			VAR CompleteMonths =
+			    SUMMARIZE(
+			        FILTER(ALLSELECTED(dim_date), dim_date[Complete Month] = TRUE()),
+			        dim_date[Month Start]
+			    )
+			RETURN
+			    AVERAGEX(
+			        CompleteMonths,
+			        VAR ThisMonth = dim_date[Month Start]
+			        RETURN
+			            CALCULATE(
+			                [Estimated Net Profit],
+			                REMOVEFILTERS(dim_date),
+			                dim_date[Month Start] = ThisMonth
+			            )
+			    )
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 58e9b1c0-3da5-4968-ac17-b9f69d37fa59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Complete-Month Period Margin' =
+			
+			CALCULATE(
+			    [Estimated Net Profit Margin],
+			    FILTER(ALLSELECTED(dim_date), dim_date[Complete Month] = TRUE())
+			)
+		displayFolder: Trends and partial-period treatment
+		lineageTag: e89164cb-74aa-429f-9e2b-df49eb5e2f72
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Available' =
+			
+			VAR SelectedYear = SELECTEDVALUE(dim_date[Year])
+			VAR FirstYear = MINX(FILTER(ALL(dim_date), dim_date[In Coverage] = TRUE()), dim_date[Year])
+			RETURN NOT ISBLANK(SelectedYear) && SelectedYear > FirstYear
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: KPI cards comparisons
+		lineageTag: a85ab0ca-cfea-495c-8154-358472891302
+
+	measure 'Net Revenue YoY %' =
+			
+			IF([YoY Available],
+			    VAR Prior = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(dim_date[Date]))
+			    RETURN IF(Prior > 0, DIVIDE([Net Revenue] - Prior, Prior))
+			)
+		displayFolder: KPI cards comparisons
+		lineageTag: 55cb445b-938a-406b-a451-675541a44d6b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Net Profit YoY %' =
+			
+			IF([YoY Available],
+			    VAR Prior = CALCULATE([Estimated Net Profit], SAMEPERIODLASTYEAR(dim_date[Date]))
+			    RETURN IF(Prior > 0, DIVIDE([Estimated Net Profit] - Prior, Prior))
+			)
+		displayFolder: KPI cards comparisons
+		lineageTag: d0d52aea-06a5-4e69-a419-fd1e886b4d37
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimated Net Profit Margin YoY pp' =
+			
+			IF([YoY Available],
+			    VAR Prior = CALCULATE([Estimated Net Profit Margin], SAMEPERIODLASTYEAR(dim_date[Date]))
+			    RETURN IF(NOT ISBLANK(Prior) && NOT ISBLANK([Estimated Net Profit Margin]), 100 * ([Estimated Net Profit Margin] - Prior))
+			)
+		displayFolder: KPI cards comparisons
+		lineageTag: 8903d45e-058d-40a7-a67a-bb294bea0f16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders YoY %' =
+			
+			IF([YoY Available],
+			    VAR Prior = CALCULATE([Total Orders], SAMEPERIODLASTYEAR(dim_date[Date]))
+			    RETURN IF(Prior > 0, DIVIDE([Total Orders] - Prior, Prior))
+			)
+		displayFolder: KPI cards comparisons
+		lineageTag: 928318cd-4db6-4bbf-a750-bbaa60625732
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AOV YoY %' =
+			
+			IF([YoY Available],
+			    VAR Prior = CALCULATE([AOV], SAMEPERIODLASTYEAR(dim_date[Date]))
+			    RETURN IF(Prior > 0 && NOT ISBLANK([AOV]), DIVIDE([AOV] - Prior, Prior))
+			)
+		displayFolder: KPI cards comparisons
+		lineageTag: 856ade90-26e0-4923-94f3-4e5807da1bca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qualification Rate YoY pp' =
+			
+			IF([YoY Available],
+			    VAR Prior = CALCULATE([Qualification Rate], SAMEPERIODLASTYEAR(dim_date[Date]))
+			    RETURN IF(NOT ISBLANK(Prior) && NOT ISBLANK([Qualification Rate]), 100 * ([Qualification Rate] - Prior))
+			)
+		displayFolder: KPI cards comparisons
+		lineageTag: 5cbf0e2d-7241-417a-bfa0-d6ca9522a8d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Date Range' =
+			
+			VAR FirstDate = MIN(dim_date[Date])
+			VAR LastDate = MAX(dim_date[Date])
+			RETURN IF([Observed Calendar Days] > 0,
+			    FORMAT(FirstDate, "dd MMM yyyy") & " – " & FORMAT(LastDate, "dd MMM yyyy")
+			)
+		displayFolder: KPI cards comparisons
+		lineageTag: 303caa03-bca4-4f78-9179-2ad9f18f4c87
+
+	measure 'Order Population' = "All orders"
+		displayFolder: Order and demand
+		lineageTag: 7d3da739-df97-4ab8-841e-287324a9bb03
+
+	measure 'Qualified Orders for Subtitle' =
+			CONCATENATE(
+			    CONVERT(
+			        ROUND(CALCULATE(
+			            [Total Orders],
+			            KEEPFILTERS(
+			                dim_orders_status_detail[order_status]
+			                IN {"delivered", "shipped"}
+			            )
+			        ) / [Total Orders] * 100, 2),
+			        TEXT
+			    ),
+			    "%"
+			)
+		displayFolder: Order and demand
+		lineageTag: 816a2780-2d68-4920-926f-62245ab61129
+
+	measure 'Revenue - Partial Month' = IF(HASONEVALUE(dim_date[Month Start]) && [Observed Calendar Days] > 0 && NOT [Is Full Month Context], [Net Revenue])
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 7876a8e2-b58c-4bbe-804e-b3d01dba17b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Monthly Revenue - Complete Months' =
+			
+			VAR CompleteMonths =
+			    SUMMARIZE(
+			        FILTER(
+			            ALLSELECTED(dim_date),
+			            dim_date[Complete Month] = TRUE()
+			        ),
+			        dim_date[Month Start]
+			    )
+			RETURN
+			    AVERAGEX(
+			        CompleteMonths,
+			        VAR ThisMonth = dim_date[Month Start]
+			        RETURN
+			            CALCULATE(
+			                [Net Revenue],
+			                REMOVEFILTERS(dim_date),
+			                dim_date[Month Start] = ThisMonth
+			            )
+			    )
+		displayFolder: Trends and partial-period treatment
+		lineageTag: b7711d1a-dca8-4514-8dc9-42b3e4d519c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Drillthrough Month Title' =
+			
+			VAR SelectedMonth =
+			    SELECTEDVALUE(dim_date[Month Start])
+			RETURN
+			    IF(
+			        ISBLANK(SelectedMonth),
+			        "Monthly Financial Detail",
+			        "Financial Detail - "
+			            & FORMAT(SelectedMonth, "MMMM yyyy")
+			    )
+		displayFolder: Order and demand
+		lineageTag: d72a78fb-d534-4a97-a9a1-94e30e14a9f7
+
+	measure 'Selected Reporting Period' =
+			
+			VAR StartDate =
+			    MIN(dim_date[Date])
+			VAR EndDate =
+			    MAX(dim_date[Date])
+			RETURN
+			    "Selected period: "
+			        & FORMAT(StartDate, "dd MMM yyyy")
+			        & " - "
+			        & FORMAT(EndDate, "dd MMM yyyy")
+		displayFolder: Trends and partial-period treatment
+		lineageTag: 9a52b631-cad0-4662-a010-c57dd2d4d837
 
 	column Column
 		formatString: 0

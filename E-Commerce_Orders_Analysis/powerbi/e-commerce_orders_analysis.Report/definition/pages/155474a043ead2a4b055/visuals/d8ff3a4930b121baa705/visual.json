@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d8ff3a4930b121baa705",
+  "position": {
+    "x": 3.0769230769230766,
+    "y": 106.15384615384615,
+    "z": 4,
+    "height": 86.92307692307692,
+    "width": 207.69230769230768,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure"
+                    }
+                  },
+                  "Property": "Estimated Net Profit Margin"
+                }
+              },
+              "queryRef": "measure.Estimated Net Profit Margin",
+              "nativeQueryRef": "Est. Net Profit Margin",
+              "displayName": "Est. Net Profit Margin",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

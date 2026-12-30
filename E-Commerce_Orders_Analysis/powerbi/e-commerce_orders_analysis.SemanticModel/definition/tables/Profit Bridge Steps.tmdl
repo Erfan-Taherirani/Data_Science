@@ -1,0 +1,51 @@
+table 'Profit Bridge Steps'
+	lineageTag: 360fa2cf-27c0-4521-878d-ff9cb8277264
+
+	measure 'Profit Bridge Value' =
+			SWITCH(
+			    SELECTEDVALUE('Profit Bridge Steps'[Step Order]),
+			    1, [Net Revenue],
+			    2, -[COGS],
+			    3, -[Modeled Gross OpEx],
+			    4, [Shipping Recovery],
+			    5, -[Estimated Income Tax],
+			    [Estimated Net Profit]
+			)
+		lineageTag: 3c78f470-ea2a-4c6b-a7e8-81200cc8edb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Step
+		lineageTag: efdd8080-abea-4bca-9656-456c08857be4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Step Order'
+		formatString: 0
+		lineageTag: 0cc5676b-98f2-4b54-b76e-021776ee9d97
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Step Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Profit Bridge Steps' = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Step", STRING,
+				    "Step Order", INTEGER,
+				    {
+				        {"Net revenue", 1},
+				        {"COGS", 2},
+				        {"Modeled gross OpEx", 3},
+				        {"Shipping recovery", 4},
+				        {"Estimated income tax", 5}
+				    }
+				)
+
+	annotation PBI_Id = 2b256beaca644a45bccccaabf0d926b8
+

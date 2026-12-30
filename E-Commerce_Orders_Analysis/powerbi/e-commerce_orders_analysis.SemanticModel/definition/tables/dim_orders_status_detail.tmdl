@@ -41,14 +41,36 @@ table dim_orders_status_detail
 			    dim_orders_status_detail[order_status]
 			        IN {"delivered", "shipped"}, "Qualified",
 			    dim_orders_status_detail[order_status]
-			        = "cancelled", "Cancelled",
-			    dim_orders_status_detail[order_status]
 			        = "returned", "Returned",
+			    dim_orders_status_detail[order_status]
+			        = "cancelled", "Cancelled",
 			    dim_orders_status_detail[order_status]
 			        = "processing", "Processing",
 			    "Other / Unknown"
 			)
 		lineageTag: 9b2ddeb9-0424-457a-8c7e-ee8c758adb55
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outcome Sort' =
+			
+			SWITCH(
+			    dim_orders_status_detail[Order Outcome],
+			    "Qualified", 1,
+			    "Cancelled", 2,
+			    "Returned", 3,
+			    "Processing", 4,
+			    5
+			)
+		formatString: 0
+		lineageTag: 478491b6-ab2a-4063-bfdc-7949d9f5b0b1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Population' = "All orders"
+		lineageTag: 35a7c5a6-19f2-4d62-ae8d-42b1b6bce410
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic

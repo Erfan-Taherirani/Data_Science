@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "a6455dffd29a66c0ee8b",
+  "displayName": "Monthly Financial Detail",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "99f2c97233d24eeec843",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "Month Start"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isLockedInViewMode": true
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "f8c1d499d7514e577201",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "9e68036249cbb5555571",
+        "boundFilter": "99f2c97233d24eeec843",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "Month Start"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#8996A5'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {}
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "6656332a189892a49560",
+      "target": "2c78e15e71cb1ed5eea5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6656332a189892a49560",
+      "target": "0be2c82e44a4684d3670",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6656332a189892a49560",
+      "target": "198689e0a8036bb55a05",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6656332a189892a49560",
+      "target": "16f2f4011a9c67a48d57",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6656332a189892a49560",
+      "target": "fb92b069d80e503a94e0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6656332a189892a49560",
+      "target": "c0770e4258521d824d7c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6656332a189892a49560",
+      "target": "2e23816503c04e021e8e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6656332a189892a49560",
+      "target": "1fbddcda6bb7c29dd6d0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "6656332a189892a49560",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "1fbddcda6bb7c29dd6d0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "2c78e15e71cb1ed5eea5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "0be2c82e44a4684d3670",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "198689e0a8036bb55a05",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "16f2f4011a9c67a48d57",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "fb92b069d80e503a94e0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "2e23816503c04e021e8e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8f26a5d32c6787087200",
+      "target": "c0770e4258521d824d7c",
+      "type": "NoFilter"
+    }
+  ]
+}
