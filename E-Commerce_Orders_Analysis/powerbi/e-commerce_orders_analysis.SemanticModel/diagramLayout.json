@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 1052.6950586049027,
-        "y": 0
+        "x": 421.9991043841344,
+        "y": 80.050123031978217
       },
       "nodes": [
         {
@@ -154,6 +154,30 @@
             "y": 303.37165129672644
           },
           "nodeIndex": "Profit Bridge Steps",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2397.8722209174475,
+            "y": 303.37165129672644
+          },
+          "nodeIndex": "OpEx Assumptions",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2681.8722209174475,
+            "y": 303.37165129672644
+          },
+          "nodeIndex": "Financial Breakdown Rows",
           "size": {
             "height": 200,
             "width": 234

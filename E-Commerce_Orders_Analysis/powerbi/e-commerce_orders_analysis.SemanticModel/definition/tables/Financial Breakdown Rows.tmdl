@@ -1,0 +1,62 @@
+table 'Financial Breakdown Rows'
+	lineageTag: 7167685e-96c0-448f-a9d4-44c461264f4f
+
+	column 'Financial Component'
+		lineageTag: b4a6b84d-096e-4528-9d36-f043d2a6fb4e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Financial Component]
+		sortByColumn: 'Line Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Order'
+		formatString: 0
+		lineageTag: 2470bf34-13e3-42ea-8cdc-d893ddae533f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Line Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Type'
+		lineageTag: dcb245cc-01aa-462b-a1d2-dea5cd7a00c6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Line Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Financial Breakdown Rows' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Financial Component", STRING,
+				    "Line Order", INTEGER,
+				    "Line Type", STRING,
+				    {
+				        {"Gross Merchandise Revenue", 10, "Detail"},
+				        {"Returns", 20, "Detail"},
+				        {"Cancellations", 30, "Detail"},
+				        {"Qualified Discounts", 40, "Detail"},
+				        {"Net Revenue", 50, "Subtotal"},
+				        {"COGS", 60, "Detail"},
+				        {"Gross Profit", 70, "Subtotal"},
+				        {"Fulfillment", 80, "OpEx Component"},
+				        {"Marketing", 90, "OpEx Component"},
+				        {"Administrative Payroll", 100, "OpEx Component"},
+				        {"General Overhead", 110, "OpEx Component"},
+				        {"Technology", 120, "OpEx Component"},
+				        {"Payment Processing", 130, "OpEx Component"},
+				        {"Modeled Gross OpEx", 140, "Subtotal"},
+				        {"Shipping Recovery", 150, "Detail"},
+				        {"Net Modeled OpEx", 160, "Subtotal"},
+				        {"Estimated Operating Profit", 170, "Subtotal"},
+				        {"Estimated Income Tax", 180, "Detail"},
+				        {"Estimated Net Profit", 190, "Final"}
+				    }
+				)
+
+	annotation PBI_Id = 2ba70813bded4b8abf3deab315c79419
+

@@ -1,0 +1,40 @@
+table 'OpEx Assumptions'
+	lineageTag: fc2072c3-23bf-4d52-9545-a1edc37f330b
+
+	column 'Expense Category'
+		lineageTag: 337eaf80-d77f-48bc-b619-97e54f5d5aee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Expense Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rate
+		lineageTag: a48775cb-5eb3-47fa-a477-89fda76ecd71
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Rate]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'OpEx Assumptions' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Expense Category", STRING,
+				    "Rate", DOUBLE,
+				    {
+				        {"Fulfillment", 0.15},
+				        {"Marketing", 0.10},
+				        {"Administrative Payroll", 0.09},
+				        {"General Overhead", 0.04},
+				        {"Technology", 0.03},
+				        {"Payment Processing", 0.025}
+				    }
+				)
+
+	annotation PBI_Id = be175cbdf9194b7db53652c77bce5f71
+

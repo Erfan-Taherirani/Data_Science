@@ -37,6 +37,8 @@ ref table factless_fact_orders
 ref table dim_date
 ref table measure
 ref table 'Profit Bridge Steps'
+ref table 'OpEx Assumptions'
+ref table 'Financial Breakdown Rows'
 
 ref cultureInfo en-US
 

@@ -174,7 +174,11 @@ table measure
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Modeled OpEx Rate' = 0.435
+	measure 'Modeled OpEx Rate' =
+			CALCULATE(
+			    SUM('OpEx Assumptions'[Rate]),
+			    REMOVEFILTERS('OpEx Assumptions')
+			)
 		displayFolder: Estimated profitability
 		lineageTag: 262e2bf1-5f0b-422d-b5a9-9f82141ba758
 
@@ -479,6 +483,65 @@ table measure
 			        & FORMAT(EndDate, "dd MMM yyyy")
 		displayFolder: Trends and partial-period treatment
 		lineageTag: 9a52b631-cad0-4662-a010-c57dd2d4d837
+
+	measure 'Financial Breakdown Amount' =
+			
+			VAR SelectedLine =
+			    SELECTEDVALUE('Financial Breakdown Rows'[Line Order])
+			
+			VAR SelectedComponent =
+			    SELECTEDVALUE('Financial Breakdown Rows'[Financial Component])
+			
+			VAR SelectedType =
+			    SELECTEDVALUE('Financial Breakdown Rows'[Line Type])
+			
+			VAR ExpenseRate =
+			    LOOKUPVALUE(
+			        'OpEx Assumptions'[Rate],
+			        'OpEx Assumptions'[Expense Category],
+			        SelectedComponent
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        SelectedType = "OpEx Component", -[Net Revenue] * ExpenseRate,
+			        SelectedLine = 10, [Gross Merchandise Revenue],
+			        SelectedLine = 20, -[Returned Merchandise Value],
+			        SelectedLine = 30, -[Cancelled Merchandise Value],
+			        SelectedLine = 40, -[Qualified Discounts],
+			        SelectedLine = 50, [Net Revenue],
+			        SelectedLine = 60, -[COGS],
+			        SelectedLine = 70, [Gross Profit],
+			        SelectedLine = 140, -[Modeled Gross OpEx],
+			        SelectedLine = 150, [Shipping Recovery],
+			        SelectedLine = 160, -[Net Modeled OpEx],
+			        SelectedLine = 170, [Estimated Operating Profit],
+			        SelectedLine = 180, -[Estimated Income Tax],
+			        SelectedLine = 190, [Estimated Net Profit],
+			        BLANK()
+			    )
+		lineageTag: 4dbd64bd-76f0-4105-a8bc-bf2269d8e255
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Financial Breakdown % of Net Revenue' =
+			DIVIDE(
+			    [Financial Breakdown Amount],
+			    [Net Revenue]
+			)
+		lineageTag: 0dddd254-abf5-4227-b2c9-205ebc48c0b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Financial Breakdown Row Color' =
+			SWITCH(
+			    SELECTEDVALUE('Financial Breakdown Rows'[Line Type]),
+			    "Final", "#DDF2E8",
+			    "Subtotal", "#EAF0F5",
+			    "#FFFFFF"
+			)
+		lineageTag: 0ab276e5-077d-4382-a17c-d831bf9f0655
 
 	column Column
 		formatString: 0
